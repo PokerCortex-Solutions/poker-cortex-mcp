@@ -1,7 +1,7 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.PokerCortex-Solutions/poker-cortex-mcp",
-  "description": "PokerCortex solver for your agent: read the presolved poker library, walk preflop and postflop trees, deal and solve boards with custom sizing and ranges, lock nodes and re-solve, read flop reports, keep saved ranges, presets and solves, copy ranges, follow your solves, check your solve credits and their history. Needs a PokerCortex API plan and a personal token.",
+  "description": "GTO poker solver for your agent: read presolved preflop and postflop spots, solve and lock boards.",
   "version": "1.0.0",
   "repository": {
     "url": "https://github.com/PokerCortex-Solutions/poker-cortex-mcp",
@@ -9,24 +9,28 @@
   },
   "packages": [
     {
-      "registry_type": "npm",
-      "registry_base_url": "https://registry.npmjs.org",
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "poker-cortex-mcp",
       "version": "1.0.0",
-      "transport": { "type": "stdio" },
-      "environment_variables": [
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
         {
           "name": "CORTEX_BASE_URL",
           "description": "The PokerCortex host, normally https://poker-cortex.com",
-          "is_required": true,
-          "is_secret": false,
+          "isRequired": true,
+          "isSecret": false,
+          "format": "string",
           "default": "https://poker-cortex.com"
         },
         {
           "name": "CORTEX_API_TOKEN",
           "description": "Your personal API token from Preferences → API access (starts with cxa_)",
-          "is_required": true,
-          "is_secret": true
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
         }
       ]
     }

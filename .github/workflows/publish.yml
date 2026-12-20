@@ -10,7 +10,9 @@
 # io.github.<owner>/… must match the repository owner). The download follows the registry's guide
 # (modelcontextprotocol.io/registry/github-actions, read 2026-12-20): mcp-publisher pinned to a
 # release and its Sigstore bundle verified. To upgrade, change MCP_PUBLISHER_VERSION on purpose;
-# never go back to releases/latest. The registry step never blocks the npm publish.
+# never go back to releases/latest. The registry step never blocks the npm publish, so a red
+# registry step shows as green: read its log. Before a tag, run `mcp-publisher validate` here;
+# the first run failed on a server.json in an outdated format (2026-12-20).
 #
 # Every action is pinned to a commit; the comment behind it names the release.
 name: publish
@@ -28,7 +30,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      MCP_PUBLISHER_VERSION: v1.8.1
+      MCP_PUBLISHER_VERSION: v1.8.41
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
@@ -71,5 +73,8 @@ jobs:
             "$archive"
           tar xzf "$archive" mcp-publisher
           rm -f "$archive" "$archive.sigstore.json"
+          # npm can hold a new version back for a few minutes (it did with 1.0.0); the registry
+          # refuses a record whose npm version is not public yet.
+          ./mcp-publisher wait-for-npm --timeout 10m
           ./mcp-publisher login github-oidc
           ./mcp-publisher publish
