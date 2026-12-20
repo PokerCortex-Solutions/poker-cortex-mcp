@@ -1,0 +1,61 @@
+{
+  "solves": [
+    {
+      "jobId": "5a1e0000-0000-4000-8000-000000000005",
+      "configHash": "c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00",
+      "state": "done",
+      "solveId": "5a1e0000-0000-4000-8000-000000000004",
+      "board": "AsQc3d8h",
+      "street": "turn",
+      "preflopSolveId": "5a1e0000-0000-4000-8000-000000000001",
+      "preflopNodeId": "5a1e0000-0000-4000-8000-000000000002",
+      "lineage": {
+        "parentSolveId": "5a1e0000-0000-4000-8000-000000000003",
+        "parentPath": "r:0:c:c"
+      },
+      "betSizes": [
+        0.33,
+        0.75
+      ],
+      "raiseSizes": [
+        0.5
+      ],
+      "pool": "customized",
+      "customRanges": true,
+      "hasLocks": true,
+      "createdAt": "2026-11-03T12:00:00+00:00",
+      "finishedAt": "2026-11-03T12:03:00+00:00",
+      "error": "tree too large",
+      "saved": true,
+      "retention": "pinned"
+    },
+    {
+      "jobId": "5a1e0000-0000-4000-8000-000000000005",
+      "configHash": "c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00",
+      "state": "done",
+      "solveId": "5a1e0000-0000-4000-8000-000000000003",
+      "board": "AsQc3d",
+      "street": "flop",
+      "preflopSolveId": "5a1e0000-0000-4000-8000-000000000001",
+      "preflopNodeId": "5a1e0000-0000-4000-8000-000000000002",
+      "lineage": null,
+      "betSizes": [
+        0.33,
+        0.75
+      ],
+      "raiseSizes": [
+        0.5
+      ],
+      "pool": "preconfigured",
+      "customRanges": false,
+      "hasLocks": false,
+      "createdAt": "2026-11-03T12:00:00+00:00",
+      "finishedAt": "2026-11-03T12:02:00+00:00",
+      "error": null,
+      "saved": false,
+      "retention": "kept",
+      "expiresAt": "2026-11-10T12:00:00+00:00"
+    }
+  ],
+  "nextBefore": "5a1e0000-0000-4000-8000-000000000005"
+}

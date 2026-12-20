@@ -1,0 +1,12 @@
+{
+  "id": "5a1e0000-0000-4000-8000-000000000009",
+  "name": "two bets",
+  "row": "bets",
+  "sizes": [
+    0.33,
+    0.75
+  ],
+  "street": "flop",
+  "side": "ip",
+  "isDefault": true
+}

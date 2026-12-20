@@ -1,0 +1,9 @@
+{
+  "stop": true,
+  "status": 429,
+  "reason": "rateLimited",
+  "scope": "token",
+  "retryAfterSeconds": 120,
+  "retry": "afterWait",
+  "advice": "Rate limited on this token. Do not retry for 120 s. Read many nodes in one call (read_postflop_nodes, read_across_solves) instead of one call per node; solves refill slowly by design."
+}

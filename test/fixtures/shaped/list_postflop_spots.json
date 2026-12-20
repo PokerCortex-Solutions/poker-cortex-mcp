@@ -1,0 +1,31 @@
+{
+  "sim": "sim-from-the-tool-argument",
+  "count": 1,
+  "columns": [
+    "preflopNodeId",
+    "line",
+    "preflopPath",
+    "potType",
+    "flops",
+    "fullyCovered",
+    "turns",
+    "rivers"
+  ],
+  "rows": [
+    [
+      "5a1e0000-0000-4000-8000-000000000002",
+      "CO open, BB call",
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      "SingleRaised",
+      1755,
+      true,
+      49,
+      46
+    ]
+  ]
+}

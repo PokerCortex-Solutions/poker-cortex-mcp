@@ -1,0 +1,5 @@
+{
+  "reason": "scope",
+  "required": "solve",
+  "detail": "this token lacks the \u0027solve\u0027 scope"
+}

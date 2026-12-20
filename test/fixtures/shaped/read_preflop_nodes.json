@@ -1,0 +1,69 @@
+{
+  "sim": "5a1e0000-0000-4000-8000-000000000001",
+  "players": 6,
+  "matched": 7,
+  "nodes": [
+    {
+      "path": [
+        0,
+        0
+      ],
+      "actingSeat": "CO",
+      "line": [
+        "UTG Fold",
+        "HJ Fold"
+      ],
+      "actions": [
+        {
+          "label": "Fold",
+          "freq": 0.72
+        },
+        {
+          "label": "Raise 2.5",
+          "freq": 0.28
+        }
+      ],
+      "evBb": 0.31,
+      "equity": 0.52,
+      "roundClosingAction": 1,
+      "cite": "https://poker-cortex.com/?s=5a1e0000-0000-4000-8000-000000000001&p=0,0",
+      "classes": [
+        {
+          "hand": "AKs",
+          "freq": [
+            0,
+            1
+          ],
+          "bestEv": 2.4
+        }
+      ],
+      "combos": [
+        {
+          "combo": "AhKh",
+          "freq": [
+            0,
+            1
+          ],
+          "bestEv": 2.4
+        }
+      ],
+      "table": {
+        "columns": [
+          "hand",
+          "freq:Fold",
+          "freq:Raise 2.5",
+          "bestEv"
+        ],
+        "rows": [
+          [
+            "AKs",
+            0,
+            1,
+            2.4
+          ]
+        ]
+      }
+    }
+  ],
+  "next": "0,0"
+}

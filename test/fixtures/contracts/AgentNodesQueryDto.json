@@ -1,0 +1,125 @@
+{
+  "view": "classes",
+  "fields": [
+    "freq",
+    "bestEv"
+  ],
+  "format": "json",
+  "asked": 3,
+  "solves": [
+    {
+      "solveId": "5a1e0000-0000-4000-8000-000000000003",
+      "status": "ok",
+      "board": "AsQc3d",
+      "street": "flop",
+      "bigBlindChips": 100,
+      "oopLabel": "BB",
+      "ipLabel": "CO",
+      "line": {
+        "simId": "5a1e0000-0000-4000-8000-000000000001",
+        "preflopPath": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "terminalActionIndex": 1,
+        "streetSolveIds": [
+          "5a1e0000-0000-4000-8000-000000000003"
+        ]
+      },
+      "cite": "https://poker-cortex.com/?s=5a1e0000-0000-4000-8000-000000000001\u0026p=0,0,0,1\u0026t=1\u0026fl=5a1e0000-0000-4000-8000-000000000003",
+      "nodes": [
+        {
+          "nativePath": "r:0",
+          "path": [],
+          "actingSeat": "OOP",
+          "seatLabel": "BB",
+          "actions": [
+            {
+              "index": 0,
+              "label": "Check",
+              "potPct": 0,
+              "frequency": 0.55,
+              "child": "r:0:c",
+              "isTerminal": false
+            },
+            {
+              "index": 1,
+              "label": "Bet 33%",
+              "potPct": 33,
+              "frequency": 0.45,
+              "child": "r:0:b182",
+              "isTerminal": false
+            }
+          ],
+          "evBb": 2.31,
+          "equity": 0.47,
+          "terminal": {
+            "kind": "street-end",
+            "dealsStreet": "turn"
+          },
+          "cite": "https://poker-cortex.com/?s=5a1e0000-0000-4000-8000-000000000001\u0026p=0,0,0,1\u0026t=1\u0026fl=5a1e0000-0000-4000-8000-000000000003\u0026fp=r:0",
+          "classes": [
+            {
+              "hand": "AKs",
+              "weight": 0.9,
+              "freq": [
+                0.3,
+                0.7
+              ],
+              "ev": [
+                4.1,
+                4.4
+              ],
+              "bestEv": 4.4,
+              "equity": 0.81,
+              "reach": 0.9
+            }
+          ],
+          "combos": [
+            {
+              "combo": "AhKh",
+              "weight": 1,
+              "freq": [
+                0.3,
+                0.7
+              ],
+              "ev": [
+                4.1,
+                4.4
+              ],
+              "bestEv": 4.4,
+              "equity": 0.81
+            }
+          ],
+          "table": {
+            "columns": [
+              "hand",
+              "freq:Check",
+              "freq:Bet 33%",
+              "bestEv"
+            ],
+            "rows": [
+              [
+                "AKs",
+                0.3,
+                0.7,
+                4.4
+              ]
+            ]
+          }
+        }
+      ],
+      "missingPaths": [
+        "r:0:b999"
+      ],
+      "equitySource": "computed"
+    },
+    {
+      "solveId": "5a1e0000-0000-4000-8000-0000000000ff",
+      "status": "notFound"
+    }
+  ],
+  "next": "5a1e0000-0000-4000-8000-0000000000ff"
+}

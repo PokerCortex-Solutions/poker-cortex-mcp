@@ -1,0 +1,45 @@
+{
+  "simId": "5a1e0000-0000-4000-8000-000000000001",
+  "preflopNodeId": "5a1e0000-0000-4000-8000-000000000002",
+  "preflopPath": [
+    0,
+    0,
+    0,
+    1
+  ],
+  "terminalActionIndex": 1,
+  "lineDisplay": "CO open, BB call",
+  "potType": "SingleRaised",
+  "oopLabel": "BB",
+  "ipLabel": "CO",
+  "potChips": 550,
+  "potBb": 5.5,
+  "effectiveStackChips": 9750,
+  "effectiveStackBb": 97.5,
+  "startingRanges": {
+    "oop": "AhKh: 1.000",
+    "ip": "AsKs: 1.000"
+  },
+  "flops": [
+    {
+      "board": "AsQc3d",
+      "canonicalFlop": "AsQc3d",
+      "solveId": "5a1e0000-0000-4000-8000-000000000003",
+      "classSize": 24
+    }
+  ],
+  "continuations": [
+    {
+      "fromSolveId": "5a1e0000-0000-4000-8000-000000000003",
+      "fromPath": "r:0:c:c",
+      "street": "turn",
+      "board": "AsQc3d8h",
+      "solveId": "5a1e0000-0000-4000-8000-000000000004",
+      "line": "xx",
+      "rankWeight": 4
+    }
+  ],
+  "flopsTotal": 1755,
+  "canonicalFlops": 1755,
+  "continuationsTotal": 9293
+}

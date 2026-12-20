@@ -1,0 +1,45 @@
+{
+  "month": "2026-11",
+  "from": "2026-11-01T00:00:00+00:00",
+  "to": "2026-12-01T00:00:00+00:00",
+  "totals": {
+    "used": 1,
+    "charged": 2,
+    "refunded": 1,
+    "otherCalls": 0,
+    "packsBought": 100
+  },
+  "charges": [
+    {
+      "jobId": "5a1e0000-0000-4000-8000-000000000005",
+      "configHash": "c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00",
+      "kind": "solve.bestsize",
+      "credits": 2,
+      "fromAllowance": 1,
+      "fromPurchased": 1,
+      "chargedAt": "2026-11-03T12:00:00+00:00",
+      "refundedAt": "2026-11-03T12:05:00+00:00",
+      "net": 1,
+      "tokenName": "claude-code",
+      "solveId": "5a1e0000-0000-4000-8000-000000000004",
+      "board": "AsQc3d8h",
+      "street": "turn",
+      "state": "failed",
+      "refundedCredits": 1
+    }
+  ],
+  "movements": [
+    {
+      "at": "2026-11-03T12:00:00+00:00",
+      "kind": "purchase",
+      "credits": 100,
+      "pack": "ApiCredits-100",
+      "amountCents": 1900,
+      "currency": "usd",
+      "note": "beta grant"
+    }
+  ],
+  "period": "2026-11-01",
+  "previous": "2026-10-31",
+  "next": null
+}

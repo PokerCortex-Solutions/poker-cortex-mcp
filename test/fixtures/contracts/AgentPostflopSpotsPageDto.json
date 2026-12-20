@@ -1,0 +1,24 @@
+{
+  "matched": 1,
+  "spots": [
+    {
+      "simId": "5a1e0000-0000-4000-8000-000000000001",
+      "simName": "100bb 6-max cash, 2.5x open",
+      "preflopNodeId": "5a1e0000-0000-4000-8000-000000000002",
+      "preflopPath": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "terminalActionIndex": 1,
+      "lineDisplay": "CO open, BB call",
+      "potType": "SingleRaised",
+      "presolvedFlops": 1755,
+      "fullyCovered": true,
+      "turns": 49,
+      "rivers": 46
+    }
+  ],
+  "next": null
+}

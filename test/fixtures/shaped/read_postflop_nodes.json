@@ -1,0 +1,90 @@
+{
+  "solve": "5a1e0000-0000-4000-8000-000000000003",
+  "board": "AsQc3d",
+  "street": "flop",
+  "seats": {
+    "oop": "BB",
+    "ip": "CO"
+  },
+  "cite": "https://poker-cortex.com/?s=5a1e0000-0000-4000-8000-000000000001&p=0,0,0,1&t=1&fl=5a1e0000-0000-4000-8000-000000000003&fp=r:0",
+  "equitySource": "computed",
+  "matched": 2,
+  "nodes": [
+    {
+      "nativePath": "r:0",
+      "path": [],
+      "actingSeat": "BB",
+      "position": "OOP",
+      "actions": [
+        {
+          "label": "Check",
+          "potPct": 0,
+          "freq": 0.55,
+          "child": "r:0:c"
+        },
+        {
+          "label": "Bet 33%",
+          "potPct": 33,
+          "freq": 0.45,
+          "child": "r:0:b182"
+        }
+      ],
+      "evBb": 2.31,
+      "equity": 0.47,
+      "terminal": {
+        "kind": "street-end",
+        "dealsStreet": "turn"
+      },
+      "classes": [
+        {
+          "hand": "AKs",
+          "weight": 0.9,
+          "freq": [
+            0.3,
+            0.7
+          ],
+          "ev": [
+            4.1,
+            4.4
+          ],
+          "bestEv": 4.4,
+          "equity": 0.81,
+          "reach": 0.9
+        }
+      ],
+      "combos": [
+        {
+          "combo": "AhKh",
+          "weight": 1,
+          "freq": [
+            0.3,
+            0.7
+          ],
+          "ev": [
+            4.1,
+            4.4
+          ],
+          "bestEv": 4.4,
+          "equity": 0.81
+        }
+      ],
+      "table": {
+        "columns": [
+          "hand",
+          "freq:Check",
+          "freq:Bet 33%",
+          "bestEv"
+        ],
+        "rows": [
+          [
+            "AKs",
+            0.3,
+            0.7,
+            4.4
+          ]
+        ]
+      }
+    }
+  ],
+  "next": "r:0"
+}

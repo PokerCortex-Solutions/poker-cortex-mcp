@@ -1,0 +1,12 @@
+{
+  "quote": true,
+  "configHash": "c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00",
+  "exists": false,
+  "outcome": "new",
+  "solveId": null,
+  "state": null,
+  "callClass": "solve.bestsize",
+  "deepsolverCalls": 2,
+  "credits": 2,
+  "creditsRemaining": 148
+}

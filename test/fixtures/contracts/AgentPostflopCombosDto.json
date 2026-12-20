@@ -1,0 +1,55 @@
+{
+  "hand": "AKs",
+  "nativePath": "r:0",
+  "path": [],
+  "actions": [
+    {
+      "index": 0,
+      "label": "Check",
+      "type": "Check",
+      "amountChips": 0,
+      "amountBb": 0,
+      "potPct": 0,
+      "isTerminal": false,
+      "child": "r:0:c",
+      "frequency": 0.55
+    },
+    {
+      "index": 1,
+      "label": "Bet 33%",
+      "type": "Bet",
+      "amountChips": 182,
+      "amountBb": 1.82,
+      "potPct": 33,
+      "isTerminal": false,
+      "child": "r:0:b182",
+      "frequency": 0.45
+    }
+  ],
+  "combos": [
+    {
+      "combo": "AhKh",
+      "weight": 1,
+      "frequencies": [
+        0.3,
+        0.7
+      ],
+      "evBb": [
+        4.1,
+        4.4
+      ],
+      "equity": 0.81,
+      "blocked": false,
+      "onBoard": false
+    },
+    {
+      "combo": "AsKs",
+      "weight": 0,
+      "frequencies": null,
+      "evBb": null,
+      "equity": null,
+      "blocked": true,
+      "onBoard": true
+    }
+  ]
+}

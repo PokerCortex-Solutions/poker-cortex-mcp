@@ -1,0 +1,75 @@
+# Publishes poker-cortex-mcp on a version tag (v1.0.0 → package.json 1.0.0): tests, npm publish with
+# provenance, then the MCP registry entry from server.json.
+#
+# npm: 1.0.0 goes out with the repo secret NPM_TOKEN, a granular access token (read and write,
+# "bypass 2FA" on) that lives 7 days and is deleted right after the publish. npm removes publishing
+# with such a token in January 2027. From 1.0.1 on this step uses trusted publishing: no secret, no
+# --provenance flag, npm 11.5.1 and Node 22.14.0 or later on the runner.
+#
+# Registry: needs the GitHub OIDC identity this workflow carries (the server.json name
+# io.github.<owner>/… must match the repository owner). The download follows the registry's guide
+# (modelcontextprotocol.io/registry/github-actions, read 2026-12-20): mcp-publisher pinned to a
+# release and its Sigstore bundle verified. To upgrade, change MCP_PUBLISHER_VERSION on purpose;
+# never go back to releases/latest. The registry step never blocks the npm publish.
+#
+# Every action is pinned to a commit; the comment behind it names the release.
+name: publish
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+      - run: npm test
+
+      - name: The tag must match package.json and server.json
+        run: |
+          v="$(node -p "require('./package.json').version")"
+          s="$(node -p "require('./server.json').version")"
+          test "v$v" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME != package.json $v"; exit 1; }
+          test "$v" = "$s" || { echo "server.json $s != package.json $v"; exit 1; }
+
+      - name: Publish to npm
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Install cosign
+        continue-on-error: true
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Publish to the MCP registry
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

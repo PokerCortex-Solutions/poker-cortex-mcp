@@ -1,0 +1,34 @@
+{
+  "matched": 1,
+  "columns": [
+    "simId",
+    "sim",
+    "preflopNodeId",
+    "line",
+    "preflopPath",
+    "potType",
+    "flops",
+    "fullyCovered",
+    "turns",
+    "rivers"
+  ],
+  "rows": [
+    [
+      "5a1e0000-0000-4000-8000-000000000001",
+      "100bb 6-max cash, 2.5x open",
+      "5a1e0000-0000-4000-8000-000000000002",
+      "CO open, BB call",
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      "SingleRaised",
+      1755,
+      true,
+      49,
+      46
+    ]
+  ]
+}

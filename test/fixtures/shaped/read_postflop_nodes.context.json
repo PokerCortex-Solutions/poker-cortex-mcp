@@ -1,0 +1,164 @@
+{
+  "solve": "5a1e0000-0000-4000-8000-000000000003",
+  "board": "AsQc3d",
+  "street": "flop",
+  "potBb": 9.14,
+  "stacksBb": [
+    95.68,
+    95.68
+  ],
+  "seats": {
+    "oop": "BB",
+    "ip": "CO"
+  },
+  "pool": "preconfigured",
+  "lineage": {
+    "parentSolveId": "5a1e0000-0000-4000-8000-000000000003",
+    "parentPath": "r:0:c:c"
+  },
+  "preflop": {
+    "simId": "5a1e0000-0000-4000-8000-000000000001",
+    "preflopNodeId": "5a1e0000-0000-4000-8000-000000000002",
+    "path": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "terminalActionIndex": 1
+  },
+  "cite": "https://poker-cortex.com/?s=5a1e0000-0000-4000-8000-000000000001&p=0,0,0,1&t=1&fl=5a1e0000-0000-4000-8000-000000000003&fp=r:0",
+  "hasLocks": true,
+  "config": {
+    "betSizes": [
+      0.33,
+      0.75
+    ],
+    "raiseSizes": [
+      3
+    ],
+    "oopBetSizes": [
+      0.5
+    ],
+    "oopRaiseSizes": [
+      2.5
+    ],
+    "ipAddAllIn": true,
+    "oopAddAllIn": false,
+    "ipGeo": false,
+    "oopGeo": false,
+    "iters": 1000,
+    "allInThreshold": 0.67,
+    "addAllInIfStackLtPotTimes": 5,
+    "maxAllInDepth": 2,
+    "mergeThresholdPct": 10,
+    "ipSizingMode": "bestlist",
+    "oopSizingMode": "best",
+    "oopRange": "QQ+,AKs",
+    "ipRange": "22+,A2s+",
+    "potChips": 550,
+    "effectiveStackChips": 9750,
+    "oopRangeEdits": "77:0",
+    "ipRangeEdits": "AKs:0.5",
+    "oopRangeName": "my oop",
+    "ipRangeName": "my ip",
+    "betPreset": "two bets",
+    "raisePreset": "one raise"
+  },
+  "solverPickedSizes": [
+    {
+      "player": "ip",
+      "row": "bets",
+      "size": 0.75,
+      "outcome": "picked"
+    }
+  ],
+  "inherited": {
+    "potBb": 9.14,
+    "effectiveStackBb": 95.68,
+    "ranges": [
+      "BB: 312.4 combos, 118 classes",
+      "CO: 201.7 combos, 74 classes (edited)"
+    ]
+  },
+  "equitySource": "computed",
+  "matched": 2,
+  "nodes": [
+    {
+      "nativePath": "r:0",
+      "path": [],
+      "actingSeat": "BB",
+      "position": "OOP",
+      "actions": [
+        {
+          "label": "Check",
+          "potPct": 0,
+          "freq": 0.55,
+          "child": "r:0:c"
+        },
+        {
+          "label": "Bet 33%",
+          "potPct": 33,
+          "freq": 0.45,
+          "child": "r:0:b182"
+        }
+      ],
+      "evBb": 2.31,
+      "equity": 0.47,
+      "terminal": {
+        "kind": "street-end",
+        "dealsStreet": "turn"
+      },
+      "classes": [
+        {
+          "hand": "AKs",
+          "weight": 0.9,
+          "freq": [
+            0.3,
+            0.7
+          ],
+          "ev": [
+            4.1,
+            4.4
+          ],
+          "bestEv": 4.4,
+          "equity": 0.81,
+          "reach": 0.9
+        }
+      ],
+      "combos": [
+        {
+          "combo": "AhKh",
+          "weight": 1,
+          "freq": [
+            0.3,
+            0.7
+          ],
+          "ev": [
+            4.1,
+            4.4
+          ],
+          "bestEv": 4.4,
+          "equity": 0.81
+        }
+      ],
+      "table": {
+        "columns": [
+          "hand",
+          "freq:Check",
+          "freq:Bet 33%",
+          "bestEv"
+        ],
+        "rows": [
+          [
+            "AKs",
+            0.3,
+            0.7,
+            4.4
+          ]
+        ]
+      }
+    }
+  ],
+  "next": "r:0"
+}

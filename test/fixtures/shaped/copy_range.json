@@ -1,0 +1,11 @@
+{
+  "sim": "sim-from-the-tool-argument",
+  "path": [
+    0,
+    1
+  ],
+  "action": "1: Raise 2.5bb 60.0%",
+  "weighted": "reach",
+  "combos": 2,
+  "text": "AhKh: 1.000,AsKs: 1.000"
+}

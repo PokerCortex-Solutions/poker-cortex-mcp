@@ -1,0 +1,36 @@
+{
+  "update": "poker-cortex-mcp 1.1.0 is available (this is 0.14.0). Version 0.14.0 stops working on 2027-01-15. Tell the user now: the download and the install steps are at https://poker-cortex.com/preferences?tab=api. Do not download or install it unless the user asks you to.",
+  "user": {
+    "id": "user-1",
+    "name": "agent.holder",
+    "tier": "ultimate"
+  },
+  "token": {
+    "name": "claude-code",
+    "handle": "AbCdEfGh",
+    "scopes": [
+      "read",
+      "solve"
+    ],
+    "unmetered": false,
+    "lastUsedAtUtc": "2026-11-03T12:00:00+00:00"
+  },
+  "credits": {
+    "allowance": 1500,
+    "used": 120,
+    "purchased": 100,
+    "remaining": 1480,
+    "resetsAtUtc": "2026-11-03T12:00:00+00:00",
+    "enforced": true,
+    "purchaseUrl": "https://poker-cortex.com/preferences?tab=api"
+  },
+  "limits": {
+    "solveBurst": 5,
+    "solveRefillMinutes": 10,
+    "readPerMinute": 120,
+    "requestsPerMinutePerIp": 400,
+    "inFlight": "1 of 2 in use"
+  },
+  "postflop": "available",
+  "advice": "1480 API credit(s) left (100 of them purchased, spent after the monthly allowance and never resetting); a fresh preconfigured solve costs one, a library board costs nothing"
+}

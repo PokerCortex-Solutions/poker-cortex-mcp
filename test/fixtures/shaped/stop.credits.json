@@ -1,0 +1,8 @@
+{
+  "stop": true,
+  "status": 402,
+  "reason": "credits",
+  "retryAfterSeconds": null,
+  "retry": "whenChanged",
+  "advice": "No API credits left for this call (price 3, remaining 1). The allowance resets at 2026-11-03T12:00:00+00:00. The user can buy a credit pack (spent after the allowance, never expiring) at https://poker-cortex.com/preferences?tab=api. Do not retry; use library boards (open_postflop_spot) or ask the user."
+}

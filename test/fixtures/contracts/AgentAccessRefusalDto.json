@@ -1,0 +1,4 @@
+{
+  "reason": "access",
+  "detail": "this account may not use the agent API any more; the token still exists and can be revoked"
+}

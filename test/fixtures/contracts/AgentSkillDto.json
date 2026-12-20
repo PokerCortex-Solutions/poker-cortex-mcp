@@ -1,0 +1,8 @@
+{
+  "name": "spot-review",
+  "title": "Spot review",
+  "summary": "Compare a played hand with the solver. Reads only; 0 credits on a library board.",
+  "body": "# Spot review\n\n1. Find the sim.\n2. Read the node.\n",
+  "revision": 3,
+  "changedAtUtc": "2026-11-03T12:00:00+00:00"
+}

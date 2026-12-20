@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "generatedAt": "2026-11-03T12:00:00+00:00",
+  "nodePath": "r:0",
+  "currentFlop": "AsQc3d",
+  "flopCount": 1755,
+  "actingPlayer": "OOP",
+  "overall": {
+    "Check": 0.6,
+    "Bet 33%": 0.4
+  },
+  "rows": {
+    "columns": [
+      "flop",
+      "freq:Check",
+      "freq:Bet 33%",
+      "solveId"
+    ],
+    "rows": [
+      [
+        "AsQc3d",
+        0.55,
+        0.45,
+        "5a1e0000-0000-4000-8000-000000000003"
+      ]
+    ]
+  },
+  "narrativeMarkdown": "## AsQc3d\n\nOOP checks most of its range."
+}

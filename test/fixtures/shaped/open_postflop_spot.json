@@ -1,0 +1,29 @@
+{
+  "sim": "5a1e0000-0000-4000-8000-000000000001",
+  "preflopNodeId": "5a1e0000-0000-4000-8000-000000000002",
+  "line": "CO open, BB call",
+  "potType": "SingleRaised",
+  "seats": {
+    "oop": "BB",
+    "ip": "CO"
+  },
+  "potBb": 5.5,
+  "effectiveStackBb": 97.5,
+  "cite": "/?s=5a1e0000-0000-4000-8000-000000000001&p=0,0,0,1&t=1",
+  "flopsTotal": 1755,
+  "flops": {
+    "columns": [
+      "board",
+      "solveId",
+      "classSize"
+    ],
+    "rows": [
+      [
+        "AsQc3d",
+        "5a1e0000-0000-4000-8000-000000000003",
+        24
+      ]
+    ]
+  },
+  "continuationsTotal": 9293
+}

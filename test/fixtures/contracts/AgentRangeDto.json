@@ -1,0 +1,25 @@
+{
+  "path": [
+    0,
+    1
+  ],
+  "action": {
+    "index": 1,
+    "type": "Raise",
+    "amountBb": 2.5,
+    "isTerminal": false,
+    "frequency": 0.6
+  },
+  "weighted": "reach",
+  "text": "AhKh: 1.000,AsKs: 1.000",
+  "entries": [
+    {
+      "combo": "AhKh",
+      "frequency": "1.000"
+    },
+    {
+      "combo": "AsKs",
+      "frequency": "1.000"
+    }
+  ]
+}

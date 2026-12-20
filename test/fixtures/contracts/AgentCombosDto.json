@@ -1,0 +1,38 @@
+{
+  "hand": "AKs",
+  "path": [
+    0,
+    1
+  ],
+  "actions": [
+    {
+      "index": 0,
+      "type": "Fold",
+      "amountBb": 0,
+      "isTerminal": true,
+      "frequency": 0.4
+    },
+    {
+      "index": 1,
+      "type": "Raise",
+      "amountBb": 2.5,
+      "isTerminal": false,
+      "frequency": 0.6
+    }
+  ],
+  "combos": [
+    {
+      "combo": "AhKh",
+      "weight": 1,
+      "frequencies": [
+        0,
+        1
+      ],
+      "evBb": [
+        0,
+        1.91
+      ],
+      "equity": 0.67
+    }
+  ]
+}

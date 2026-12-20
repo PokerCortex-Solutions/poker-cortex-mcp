@@ -1,0 +1,23 @@
+{
+  "nativePath": "r:0",
+  "path": [],
+  "action": {
+    "index": 1,
+    "label": "Bet 33%",
+    "type": "Bet",
+    "amountChips": 182,
+    "amountBb": 1.82,
+    "potPct": 33,
+    "isTerminal": false,
+    "child": "r:0:b182",
+    "frequency": 0.45
+  },
+  "weighted": "none",
+  "text": "AhKh: 0.700",
+  "entries": [
+    {
+      "combo": "AhKh",
+      "frequency": "0.700"
+    }
+  ]
+}

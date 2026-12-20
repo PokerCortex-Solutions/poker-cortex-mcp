@@ -1,0 +1,10 @@
+{
+  "eligible": true,
+  "reason": "eligible",
+  "preflopSolveId": "5a1e0000-0000-4000-8000-000000000001",
+  "preflopNodeId": "5a1e0000-0000-4000-8000-000000000002",
+  "board": "AsQc3d",
+  "currentFlop": "AsQc3d",
+  "distinctClasses": 1755,
+  "requiredClasses": 1755
+}

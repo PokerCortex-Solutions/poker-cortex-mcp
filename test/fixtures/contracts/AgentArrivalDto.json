@@ -1,0 +1,24 @@
+{
+  "solveId": "5a1e0000-0000-4000-8000-000000000003",
+  "board": "AsQc3d",
+  "leaf": "r:0:c:c",
+  "potChips": 550,
+  "potBb": 5.5,
+  "effectiveStackChips": 9750,
+  "effectiveStackBb": 97.5,
+  "bigBlindChips": 100,
+  "oop": {
+    "label": "BB",
+    "classes": {
+      "AKs": 0.75
+    },
+    "text": "AhKh: 0.750"
+  },
+  "ip": {
+    "label": "CO",
+    "classes": {
+      "QQ": 1
+    },
+    "text": "QhQd: 1.000"
+  }
+}

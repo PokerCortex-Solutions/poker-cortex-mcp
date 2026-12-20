@@ -1,0 +1,5 @@
+{
+  "reason": "rateLimited",
+  "retryAfterSeconds": 120,
+  "scope": "token"
+}

@@ -1,0 +1,28 @@
+{
+  "hasLocks": true,
+  "locks": [
+    {
+      "path": "r:0",
+      "actions": [
+        "Check",
+        "Bet 33%"
+      ],
+      "classes": {
+        "AKs": [
+          0,
+          1
+        ]
+      },
+      "combos": [
+        [
+          0,
+          1
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ]
+    }
+  ]
+}

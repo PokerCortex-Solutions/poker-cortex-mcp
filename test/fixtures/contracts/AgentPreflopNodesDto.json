@@ -1,0 +1,81 @@
+{
+  "simId": "5a1e0000-0000-4000-8000-000000000001",
+  "playerCount": 6,
+  "bigBlindChips": 100,
+  "view": "classes",
+  "fields": [
+    "freq",
+    "bestEv"
+  ],
+  "format": "json",
+  "matched": 7,
+  "nodes": [
+    {
+      "path": [
+        0,
+        0
+      ],
+      "nodeId": "5a1e0000-0000-4000-8000-0000000000aa",
+      "seatLabel": "CO",
+      "line": [
+        "UTG Fold",
+        "HJ Fold"
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "label": "Fold",
+          "frequency": 0.72,
+          "isTerminal": false
+        },
+        {
+          "index": 1,
+          "label": "Raise 2.5",
+          "frequency": 0.28,
+          "isTerminal": false
+        }
+      ],
+      "evBb": 0.31,
+      "equity": 0.52,
+      "roundClosingActionIndex": 1,
+      "cite": "https://poker-cortex.com/?s=5a1e0000-0000-4000-8000-000000000001\u0026p=0,0",
+      "classes": [
+        {
+          "hand": "AKs",
+          "freq": [
+            0,
+            1
+          ],
+          "bestEv": 2.4
+        }
+      ],
+      "combos": [
+        {
+          "combo": "AhKh",
+          "freq": [
+            0,
+            1
+          ],
+          "bestEv": 2.4
+        }
+      ],
+      "table": {
+        "columns": [
+          "hand",
+          "freq:Fold",
+          "freq:Raise 2.5",
+          "bestEv"
+        ],
+        "rows": [
+          [
+            "AKs",
+            0,
+            1,
+            2.4
+          ]
+        ]
+      }
+    }
+  ],
+  "next": "0,0"
+}

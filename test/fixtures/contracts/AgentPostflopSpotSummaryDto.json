@@ -1,0 +1,16 @@
+{
+  "preflopNodeId": "5a1e0000-0000-4000-8000-000000000002",
+  "preflopPath": [
+    0,
+    0,
+    0,
+    1
+  ],
+  "terminalActionIndex": 1,
+  "lineDisplay": "CO open, BB call",
+  "potType": "SingleRaised",
+  "presolvedFlops": 1755,
+  "fullyCovered": true,
+  "turns": 49,
+  "rivers": 46
+}

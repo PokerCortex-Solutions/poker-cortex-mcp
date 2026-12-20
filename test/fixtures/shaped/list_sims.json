@@ -1,0 +1,48 @@
+{
+  "count": 1,
+  "columns": [
+    "id",
+    "name",
+    "players",
+    "stackBb",
+    "site",
+    "game",
+    "type",
+    "coverage",
+    "rfiSize",
+    "coldCalls",
+    "sizings",
+    "rake",
+    "rakePct",
+    "rakeCapBb",
+    "solver",
+    "solvedAt",
+    "tags",
+    "flags"
+  ],
+  "rows": [
+    [
+      "5a1e0000-0000-4000-8000-000000000001",
+      "100bb 6-max cash, 2.5x open",
+      6,
+      100,
+      "GGPoker",
+      "NLH",
+      "Cash",
+      "Full",
+      "2.5x",
+      "Yes",
+      "Standard",
+      "5% cap 3bb",
+      5,
+      3,
+      "deepsolver 2.4",
+      "2026-09-01",
+      [
+        "cash",
+        "6max"
+      ],
+      "insights"
+    ]
+  ]
+}

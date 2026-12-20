@@ -1,0 +1,61 @@
+{
+  "count": 2,
+  "columns": [
+    "solveId",
+    "state",
+    "board",
+    "street",
+    "kind",
+    "saved",
+    "keptUntil",
+    "createdAt",
+    "parentSolveId",
+    "leaf",
+    "betSizes",
+    "raiseSizes",
+    "error"
+  ],
+  "rows": [
+    [
+      "5a1e0000-0000-4000-8000-000000000004",
+      "done",
+      "AsQc3d8h",
+      "turn",
+      "locked",
+      true,
+      null,
+      "2026-11-03T12:00Z",
+      "5a1e0000-0000-4000-8000-000000000003",
+      "r:0:c:c",
+      [
+        0.33,
+        0.75
+      ],
+      [
+        0.5
+      ],
+      "tree too large"
+    ],
+    [
+      "5a1e0000-0000-4000-8000-000000000003",
+      "done",
+      "AsQc3d",
+      "flop",
+      "preconfigured",
+      null,
+      "2026-11-10T12:00Z",
+      "2026-11-03T12:00Z",
+      null,
+      null,
+      [
+        0.33,
+        0.75
+      ],
+      [
+        0.5
+      ],
+      null
+    ]
+  ],
+  "nextBefore": "5a1e0000-0000-4000-8000-000000000005"
+}

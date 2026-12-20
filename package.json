@@ -1,0 +1,64 @@
+{
+  "name": "poker-cortex-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for PokerCortex: let Claude Code, Codex, Claude Desktop or Cursor read the presolved poker solver library, walk preflop and postflop trees, deal and solve boards with custom sizing and ranges, lock nodes and re-solve, read flop reports, keep saved ranges, presets and solves, copy ranges, follow your solves and check your solve credits and what they went on - every answer citing a node you can open.",
+  "license": "MIT",
+  "author": "PokerCortex (https://poker-cortex.com)",
+  "homepage": "https://poker-cortex.com/get-cortex-api?utm_source=npm&utm_medium=readme&utm_campaign=mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PokerCortex-Solutions/poker-cortex-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PokerCortex-Solutions/poker-cortex-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "poker",
+    "poker-mcp",
+    "poker-ai",
+    "solver-mcp",
+    "poker-solver",
+    "gto",
+    "gto-solver",
+    "claude-code",
+    "codex",
+    "cursor",
+    "pokercortex"
+  ],
+  "mcpName": "io.github.PokerCortex-Solutions/poker-cortex-mcp",
+  "type": "module",
+  "bin": {
+    "poker-cortex-mcp": "dist/server.js"
+  },
+  "files": [
+    "dist",
+    "standalone",
+    "mcpb",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && esbuild dist/server.js --bundle --platform=node --format=esm --target=node20 --legal-comments=none --log-level=warning --outfile=standalone/poker-cortex-mcp.mjs && node scripts/pack-mcpb.mjs --template",
+    "test": "npm run build && node --test test/*.test.js",
+    "mcpb": "npm run build && node scripts/pack-mcpb.mjs",
+    "start": "node dist/server.js",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}

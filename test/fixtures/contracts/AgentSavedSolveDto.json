@@ -1,0 +1,25 @@
+{
+  "pinId": "5a1e0000-0000-4000-8000-000000000006",
+  "solveId": "5a1e0000-0000-4000-8000-000000000004",
+  "configHash": "c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00",
+  "tag": "c-bet study",
+  "note": "check the turn",
+  "board": "AsQc3d8h",
+  "betSizes": [
+    0.33,
+    0.75
+  ],
+  "raiseSizes": [
+    3
+  ],
+  "viewCount": 4,
+  "lastViewedAt": "2026-11-03T12:00:00+00:00",
+  "createdAt": "2026-11-03T12:00:00+00:00",
+  "lineSolveIds": [
+    "5a1e0000-0000-4000-8000-000000000003",
+    "5a1e0000-0000-4000-8000-000000000004"
+  ],
+  "preflopSolveId": "5a1e0000-0000-4000-8000-000000000001",
+  "preflopNodeId": "5a1e0000-0000-4000-8000-000000000002",
+  "evicted": false
+}

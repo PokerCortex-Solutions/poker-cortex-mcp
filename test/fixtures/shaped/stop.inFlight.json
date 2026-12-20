@@ -1,0 +1,8 @@
+{
+  "stop": true,
+  "status": 429,
+  "reason": "inFlight",
+  "retryAfterSeconds": null,
+  "retry": "whenChanged",
+  "advice": "The account already has its cap of solves in flight (2). Wait for one to finish (poll it, or check_capacity) before another solve_board; do not retry in a loop."
+}

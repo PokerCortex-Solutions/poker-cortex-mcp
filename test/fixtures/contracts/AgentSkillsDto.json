@@ -1,0 +1,11 @@
+{
+  "skills": [
+    {
+      "name": "spot-review",
+      "title": "Spot review",
+      "summary": "Compare a played hand with the solver. Reads only; 0 credits on a library board.",
+      "revision": 3,
+      "changedAtUtc": "2026-11-03T12:00:00+00:00"
+    }
+  ]
+}

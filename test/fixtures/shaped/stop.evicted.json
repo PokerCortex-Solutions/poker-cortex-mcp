@@ -1,0 +1,50 @@
+{
+  "stop": true,
+  "status": 404,
+  "reason": "evicted",
+  "retryAfterSeconds": null,
+  "retry": "never",
+  "advice": "This solve's files were deleted (unopened past the retention window). To run it again, call solve_custom with `rerun` as its arguments: it costs the normal price, so say so first (quote: true prices it). A turn or river whose parent is gone needs the parent first.",
+  "rerun": {
+    "simId": "5a1e0000-0000-4000-8000-000000000001",
+    "preflopNodeId": "5a1e0000-0000-4000-8000-000000000002",
+    "board": "AsQc3d",
+    "config": {
+      "betSizes": [
+        0.33,
+        0.75
+      ],
+      "raiseSizes": [
+        3
+      ],
+      "oopBetSizes": [
+        0.5
+      ],
+      "oopRaiseSizes": [
+        2.5
+      ],
+      "ipAddAllIn": true,
+      "oopAddAllIn": false,
+      "ipGeo": false,
+      "oopGeo": false,
+      "iters": 1000,
+      "allInThreshold": 0.67,
+      "addAllInIfStackLtPotTimes": 5,
+      "maxAllInDepth": 2,
+      "mergeThresholdPct": 10,
+      "ipSizingMode": "bestlist",
+      "oopSizingMode": "best",
+      "oopRange": "QQ+,AKs",
+      "ipRange": "22+,A2s+",
+      "potChips": 550,
+      "effectiveStackChips": 9750,
+      "oopRangeEdits": "77:0",
+      "ipRangeEdits": "AKs:0.5",
+      "oopRangeName": "my oop",
+      "ipRangeName": "my ip",
+      "betPreset": "two bets",
+      "raisePreset": "one raise"
+    }
+  },
+  "currentSolveId": null
+}

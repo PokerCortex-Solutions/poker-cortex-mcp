@@ -1,0 +1,8 @@
+{
+  "solveId": "5a1e0000-0000-4000-8000-000000000003",
+  "configHash": "c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00",
+  "state": "failed",
+  "waitedSeconds": 0,
+  "cite": "/?s=5a1e0000-0000-4000-8000-000000000001&p=0,0,0,1&t=1&fl=5a1e0000-0000-4000-8000-000000000003",
+  "error": "tree too large"
+}

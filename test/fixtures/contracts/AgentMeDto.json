@@ -1,0 +1,60 @@
+{
+  "user": {
+    "id": "user-1",
+    "name": "agent.holder",
+    "tier": "ultimate"
+  },
+  "token": {
+    "id": "5a1e0000-0000-4000-8000-000000000007",
+    "name": "claude-code",
+    "handle": "AbCdEfGh",
+    "scopes": [
+      "read",
+      "solve"
+    ],
+    "unmetered": false,
+    "createdAtUtc": "2026-11-03T12:00:00+00:00",
+    "lastUsedAtUtc": "2026-11-03T12:00:00+00:00",
+    "expiresAtUtc": "2027-02-01T12:00:00+00:00"
+  },
+  "credits": {
+    "allowance": 1500,
+    "used": 120,
+    "purchased": 100,
+    "remaining": 1480,
+    "resetsAtUtc": "2026-11-03T12:00:00+00:00",
+    "enforced": true,
+    "purchaseUrl": "https://poker-cortex.com/preferences?tab=api",
+    "lowBelow": 250
+  },
+  "limits": {
+    "solveBurst": 5,
+    "solveRefillMinutes": 10,
+    "readPerMinute": 120,
+    "inFlightCap": 2,
+    "inFlightNow": 1,
+    "ipPerMinute": 400
+  },
+  "pools": {
+    "hasPostflop": true,
+    "preconfigured": {
+      "remaining": null,
+      "cap": null,
+      "windowDays": null,
+      "exceeded": false
+    },
+    "customized": {
+      "remaining": 280,
+      "cap": 300,
+      "windowDays": 1,
+      "exceeded": false
+    }
+  },
+  "client": {
+    "version": "0.14.0",
+    "latest": "1.1.0",
+    "updateAvailable": true,
+    "downloadUrl": "https://poker-cortex.com/preferences?tab=api",
+    "retiresOn": "2027-01-15"
+  }
+}

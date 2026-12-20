@@ -1,0 +1,34 @@
+{
+  "status": "completed",
+  "generatedAt": "2026-11-03T12:00:00+00:00",
+  "flopCount": 1755,
+  "missingCount": 0,
+  "error": "none",
+  "preflopSolveId": "5a1e0000-0000-4000-8000-000000000001",
+  "preflopNodeId": "5a1e0000-0000-4000-8000-000000000002",
+  "nodePath": "r:0",
+  "currentFlop": "AsQc3d",
+  "report": {
+    "actingPlayer": 1,
+    "actionLabels": [
+      "Check",
+      "Bet 33%"
+    ],
+    "rows": [
+      {
+        "flop": "AsQc3d",
+        "frequencies": [
+          0.55,
+          0.45
+        ],
+        "solveId": "5a1e0000-0000-4000-8000-000000000003",
+        "board": "AsQc3d"
+      }
+    ],
+    "overall": [
+      0.6,
+      0.4
+    ]
+  },
+  "narrativeMarkdown": "## AsQc3d\n\nOOP checks most of its range."
+}

@@ -1,0 +1,99 @@
+{
+  "sim": {
+    "id": "5a1e0000-0000-4000-8000-000000000001",
+    "name": "100bb 6-max cash, 2.5x open",
+    "playerCount": 6,
+    "bigBlindChips": 100,
+    "stacksBb": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "anteBb": 0,
+    "site": "GGPoker",
+    "game": "NLH",
+    "solveType": "Cash",
+    "coverage": "Full",
+    "rfiSize": "2.5x",
+    "coldCalls": "Yes",
+    "sizings": "Standard",
+    "rakeLabel": "5% cap 3bb",
+    "tags": [
+      "cash",
+      "6max"
+    ],
+    "isPremium": false,
+    "isOwn": false,
+    "hasInterpretations": true,
+    "isRetired": false,
+    "rakePct": 5,
+    "rakeCapBb": 3,
+    "solverVersion": "deepsolver 2.4",
+    "solvedAt": "2026-09-01T12:00:00Z"
+  },
+  "root": {
+    "nodeId": "5a1e0000-0000-4000-8000-000000000002",
+    "path": [
+      0,
+      1
+    ],
+    "actingSeat": 2,
+    "seatLabel": "CO",
+    "playerCount": 6,
+    "bigBlindChips": 100,
+    "line": [
+      {
+        "seat": 0,
+        "seatLabel": "UTG",
+        "type": "Fold",
+        "amountBb": 0
+      },
+      {
+        "seat": 1,
+        "seatLabel": "HJ",
+        "type": "Fold",
+        "amountBb": 0
+      }
+    ],
+    "actions": [
+      {
+        "index": 0,
+        "type": "Fold",
+        "amountBb": 0,
+        "isTerminal": true,
+        "frequency": 0.4
+      },
+      {
+        "index": 1,
+        "type": "Raise",
+        "amountBb": 2.5,
+        "isTerminal": false,
+        "frequency": 0.6
+      }
+    ],
+    "classes": [
+      {
+        "hand": "AKs",
+        "weight": 1,
+        "frequencies": [
+          0,
+          1
+        ],
+        "evBb": [
+          0,
+          1.85
+        ],
+        "bestEvBb": 1.85,
+        "equity": 0.66,
+        "reach": 1
+      }
+    ],
+    "terminal": {
+      "roundClosingActionIndex": 1,
+      "isCall": false
+    }
+  }
+}
