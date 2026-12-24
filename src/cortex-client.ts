@@ -109,7 +109,7 @@ function parseJsonObject(text: string): Record<string, unknown> | null {
 }
 
 /** The package version. Sent to the host as the User-Agent, so it can say when a newer one is out. */
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 
 type FetchLike = typeof fetch;
 

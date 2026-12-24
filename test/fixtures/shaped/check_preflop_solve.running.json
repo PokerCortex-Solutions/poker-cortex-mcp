@@ -1,0 +1,8 @@
+{
+  "solveId": "5b0f0c1e-0000-0000-0000-00000000aa01",
+  "name": "HU NL25 100bb GGPoker · 60 bb · rake 5% cap 2 · engine beta",
+  "state": "solving",
+  "waitedSeconds": 0,
+  "iteration": 1200,
+  "next": "check_preflop_solve(solveId) waits for it; do not call solve_preflop again"
+}

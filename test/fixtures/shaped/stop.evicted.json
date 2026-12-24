@@ -27,6 +27,8 @@
       "oopAddAllIn": false,
       "ipGeo": false,
       "oopGeo": false,
+      "ipRaiseGeo": false,
+      "oopRaiseGeo": false,
       "iters": 1000,
       "allInThreshold": 0.67,
       "addAllInIfStackLtPotTimes": 5,

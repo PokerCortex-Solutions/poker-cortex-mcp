@@ -17,12 +17,13 @@ import { shapeCapacity, shapeCreditHistory, stopFor } from '../dist/capacity.js'
 import { CortexApiError } from '../dist/cortex-client.js';
 import { shapeSims, shapePreflopNodeItem, shapePreflopNodes, shapeRange } from '../dist/shaping.js';
 import {
-  lineFromNodes, shapeNodes, shapeNodesQuery, shapeSolveContext, shapeSpots, shapeSpotsAcross, shapeSpot, shapeLocks, shapeArrival, shapeReport,
+  lineFromNodes, shapeNodes, shapeNodesGroup, shapeNodesQuery, shapeSolveContext, shapeSpots, shapeSpotsAcross, shapeSpot, shapeLocks, shapeArrival, shapeReport,
   shapePostflopRange, solveBoard, pollJob, shapeSolveOutcome, shapeSolveHistory, quoteBoard, shapeQuote,
 } from '../dist/postflop.js';
 import { shapeSavedRanges, shapeSavedRange, shapePresets, shapePreset, shapeSavedSolves, shapeSavedSolve } from '../dist/saved.js';
 import { shapeSkill, shapeSkills } from '../dist/skills.js';
 import { shapeWelcome } from '../dist/welcome.js';
+import { shapePreflopSolve, shapePreflopSolves, waitForPreflopSolve } from '../dist/preflop-solve.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const contractsDir = join(here, 'fixtures', 'contracts');
@@ -35,7 +36,7 @@ const CONSUMED = [
   'AgentMeDto',
   'AgentSimDto', 'AgentSimDetailDto', 'AgentNodeDto', 'AgentPreflopNodesDto', 'AgentCombosDto', 'AgentRangeDto',
   'AgentPostflopSpotSummaryDto', 'AgentPostflopSpotsPageDto', 'AgentPostflopSpotDto',
-  'AgentPostflopSolveDto', 'AgentPostflopNodeDto', 'AgentNodesDto', 'AgentNodesQueryDto', 'AgentPostflopCombosDto', 'AgentPostflopRangeDto', 'AgentPostflopLocksDto',
+  'AgentPostflopSolveDto', 'AgentPostflopNodeDto', 'AgentNodesDto', 'AgentNodesQueryDto', 'AgentNodesGroupDto', 'AgentPostflopCombosDto', 'AgentPostflopRangeDto', 'AgentPostflopLocksDto',
   'AgentArrivalDto', 'AgentFlopReportDto', 'AgentFlopReportEligibilityDto',
   'AgentPostflopSolvedDto', 'AgentPostflopQuoteDto', 'AgentPostflopScheduledDto', 'AgentPostflopJobDto',
   'AgentSavedRangeDto', 'AgentSizePresetDto', 'AgentSavedSolveDto', 'AgentSolveHistoryDto', 'AgentCreditHistoryDto',
@@ -48,6 +49,11 @@ const fixture = (name) => {
   assert.ok(CONSUMED.includes(name), `${name} is read here but missing from CONSUMED`);
   return JSON.parse(readFileSync(join(contractsDir, `${name}.json`), 'utf8'));
 };
+
+// The preflop solver beta's records (PREFLOPSOL-2) are not in the released contract yet: their samples live on the
+// branch preflop-beta, so the server-side fixture test would reject them in contracts/. Move the two files back
+// into contracts/ (and into CONSUMED) when that branch is merged and the tools are switched on.
+const betaFixture = (name) => JSON.parse(readFileSync(join(here, 'fixtures', 'preflop-beta', `${name}.json`), 'utf8'));
 
 /** Every place in a shaped result where a missing server field would show. */
 function holesOf(value, path = '$', out = []) {
@@ -64,6 +70,7 @@ function holesOf(value, path = '$', out = []) {
 const CEILINGS = {
   'arrival_ranges': 350,
   'check_solve': 330,
+  'group_combos': 1050, // 1.1.0: two rows with every optional column, both totals, a skipped and a failed flop
   'copy_range': 160,
   'copy_range.postflop': 300,
   'credit_history': 870,
@@ -74,7 +81,7 @@ const CEILINGS = {
   'open_postflop_spot': 660,
   'read_flop_report': 420,
   'read_locks': 310,
-  'read_postflop_nodes.context': 2000,
+  'read_postflop_nodes.context': 2100, // +50 with ipRaiseGeo and oopRaiseGeo in the sample config (USERFEATRE-28), +50 with the re-raise lists (USERFEATRE-21)
   'read_postflop_nodes': 960,
   'read_preflop_nodes': 620,
   'saved_ranges.list': 170,
@@ -230,6 +237,20 @@ test('contract: the libraries', () => {
   expectShaped('saved_solves.save', shapeSavedSolve(pin));
 });
 
+test('contract: the preflop solver beta through check_preflop_solve and solve_preflop', async () => {
+  const page = betaFixture('AgentPreflopSolvesDto');
+  expectShaped('check_preflop_solve.list', shapePreflopSolves(page));
+  // A solve still running, read once (waitSeconds 0): the agent is told how to follow it.
+  const running = betaFixture('AgentPreflopSolveDto');
+  const once = await waitForPreflopSolve({ get: async () => running }, running.id, 0, { sleep: async () => {}, now: () => 0 });
+  expectShaped('check_preflop_solve.running', shapePreflopSolve(once));
+  // The list's ready and failed rows are the same record: the sim id and the link, or the error.
+  const ready = page.solves.find((s) => s.state === 'ready');
+  const failed = page.solves.find((s) => s.state === 'failed');
+  expectShaped('solve_preflop.ready', shapePreflopSolve({ solve: ready, waitedMs: 31_400 }));
+  expectShaped('check_preflop_solve.failed', shapePreflopSolve({ solve: failed, waitedMs: 0 }));
+});
+
 // ---- refusals ----
 
 test('contract: the refusals the stop matrix reads become stops with every number in the advice', () => {
@@ -273,6 +294,26 @@ test('contract: the cross-solve query through read_across_solves', () => {
   assert.equal(out.solves[0].status, 'ok');
   assert.ok(out.solves[0].nodes.length > 0 && out.solves[0].missingPaths.length > 0 && typeof out.solves[0].cite === 'string');
   assert.deepEqual(out.solves[1], { solve: refused.solveId, status: 'notFound' });
+});
+
+test('contract: the grouped read through group_combos', () => {
+  const answer = fixture('AgentNodesGroupDto');
+  assert.deepEqual(holesOf(answer), []);
+  const out = shapeNodesGroup(answer);
+  expectShaped('group_combos', out);
+  assert.deepEqual(out.columns, answer.columns, 'the table is the server\'s');
+  assert.equal(out.rows.length, answer.rows.length);
+  assert.equal(out.total.freq.raise, answer.total.freq[2], 'totals are named by action');
+  assert.equal(out.matched.of.call, answer.matched.ofAction[1]);
+  assert.equal(out.total.oppFold, answer.total.oppFold);
+  assert.equal(out.player, answer.playerLabel);
+  assert.deepEqual(out.skipped, [{ solve: answer.skipped[0].solveId, board: answer.skipped[0].board, reason: 'missingPath' }]);
+  assert.deepEqual(out.retry, [answer.failed[0].solveId], 'a busy solve is asked again by the same call');
+
+  // Out of time: how far it got and that the same call goes on; no rows, no totals.
+  const partial = shapeNodesGroup({ ...answer, status: 'partial', done: 2, rows: [], columns: [], actions: [], matched: undefined, total: undefined });
+  assert.deepEqual(Object.keys(partial).sort(), ['again', 'asked', 'done', 'failed', 'skipped', 'status']);
+  assert.match(partial.again, /same arguments/);
 });
 
 test('contract: the skills list and one skill through skills', () => {

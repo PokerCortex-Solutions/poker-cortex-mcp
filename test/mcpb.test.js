@@ -33,7 +33,9 @@ test('the staged bundle is the built server, a manifest for the host, and an ico
 
     // Every tool the server registers, each with a line of description.
     const registered = [...readFileSync(path.join(root, 'src', 'server.ts'), 'utf8').matchAll(/registerTool\('([a-z_]+)'/g)].map((m) => m[1]);
-    assert.deepEqual(manifest.tools.map((t) => t.name).sort(), registered.sort());
+    // The two preflop solver beta tools are in the source but switched off (ServerOptions.preflopBeta).
+    const live = registered.filter((n) => n !== 'solve_preflop' && n !== 'check_preflop_solve');
+    assert.deepEqual(manifest.tools.map((t) => t.name).sort(), live.sort());
     for (const t of manifest.tools) assert.match(t.description, /\S.*\.$/, `${t.name} has a sentence`);
   } finally {
     rmSync(stageDir, { recursive: true, force: true });
@@ -47,7 +49,7 @@ test('the build leaves a manifest template in the package, with a placeholder wh
   assert.equal(template.server.mcp_config.env.CORTEX_BASE_URL, HOST_PLACEHOLDER);
   assert.equal(template.homepage, `${HOST_PLACEHOLDER}/get-cortex-api`);
   assert.deepEqual(template.privacy_policies, [`${HOST_PLACEHOLDER}/legal?tab=privacy`]);
-  assert.equal(template.tools.length, 24);
+  assert.equal(template.tools.length, 25);
   assert.ok(pkg.files.includes('mcpb'), 'the template and the icon travel in the npm package');
   assert.match(pkg.scripts.build, /pack-mcpb\.mjs --template$/);
 });

@@ -1,0 +1,7 @@
+{
+  "solveId": "5b0f0c1e-0000-0000-0000-00000000aa03",
+  "name": "Free 4-max · 40 bb · no rake · engine beta",
+  "state": "failed",
+  "waitedSeconds": 0,
+  "error": "The solve took longer than the beta allows."
+}

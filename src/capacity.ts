@@ -166,6 +166,8 @@ function secondsToUtcMidnight(now: Date): number {
  */
 /** The read across solves: the one call whose length grows with what it is asked for (one solve after another). */
 const NODES_QUERY_PATH = '/api/agent/v1/postflop/nodes/query';
+/** The grouped read: also grows with the flops asked for, but keeps what it finished, so the same call again is shorter. */
+const NODES_GROUP_PATH = '/api/agent/v1/postflop/nodes/group';
 
 /**
  * A request that got no answer in time. For most calls that means the host is down or slow, and the advice is to
@@ -180,6 +182,11 @@ export function timeoutStop(err: CortexTimeoutError): Stop {
     return {
       stop: true, status: 0, reason: 'timeout', retryAfterSeconds: null, retry: 'never',
       advice: `The read across solves did not finish within ${seconds} s: solves that are not cached take time to open. Do not repeat the same call. Ask for fewer at a time: 5 to 10 solveIds per call, or for a formation name a few \`boards\` per call. Solves already opened stay cached for a while, so the smaller calls are fast.`,
+    };
+  if (err.url.startsWith(NODES_GROUP_PATH))
+    return {
+      stop: true, status: 0, reason: 'timeout', retryAfterSeconds: 1, retry: 'afterWait',
+      advice: `The grouped read did not finish within ${seconds} s. The flops it finished are kept for ten minutes: call again once with the same arguments. If that times out too, name fewer flops per call.`,
     };
   return {
     stop: true, status: 0, reason: 'timeout', retryAfterSeconds: null, retry: 'whenChanged',
@@ -233,6 +240,14 @@ export function stopFor(err: CortexApiError, now: Date = new Date()): Stop | nul
   if (err.status === 503 && err.reason === 'lockEngine') {
     const detail = typeof err.json?.detail === 'string' ? ` ${err.json.detail}` : '';
     return { stop: true, status: 503, reason: 'lockEngine', retryAfterSeconds: after, retry: 'whenChanged', advice: `No solver that checks node locks against the tree can take this now (already retried once). Nothing was started or charged.${detail} Locks sent with a first solve need that solver. Meanwhile the two-step way still works: solve the tree without locks, then lock_and_solve on the result.` };
+  }
+  if (err.status === 503 && err.reason === 'raiseGeoEngine') {
+    const detail = typeof err.json?.detail === 'string' ? ` ${err.json.detail}` : '';
+    return { stop: true, status: 503, reason: 'raiseGeoEngine', retryAfterSeconds: after, retry: 'whenChanged', advice: `No solver that works out a geometric raise can take this now (already retried once). Nothing was started or charged.${detail} Meanwhile the same spot without ipRaiseGeo and oopRaiseGeo still solves; give raiseSizes then.` };
+  }
+  if (err.status === 503 && err.reason === 'reraiseEngine') {
+    const detail = typeof err.json?.detail === 'string' ? ` ${err.json.detail}` : '';
+    return { stop: true, status: 503, reason: 'reraiseEngine', retryAfterSeconds: after, retry: 'whenChanged', advice: `No solver that takes re-raise sizes of their own can take this now (already retried once). Nothing was started or charged.${detail} Meanwhile the same spot without reraiseSizes and oopReraiseSizes still solves.` };
   }
   if (err.status === 503) {
     return { stop: true, status: 503, reason: 'unavailable', retryAfterSeconds: after, retry: after !== null ? 'afterWait' : 'whenChanged', advice: `The host is briefly unavailable (already retried once).${after !== null ? ` Try again after ${after} s,` : ' Try again later,'} not in a loop.` };

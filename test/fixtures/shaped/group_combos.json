@@ -1,0 +1,105 @@
+{
+  "status": "complete",
+  "path": "r:0:b33",
+  "player": "BB",
+  "flops": 2,
+  "asked": 4,
+  "filteredOut": 0,
+  "equitySource": "computed",
+  "columns": [
+    "suitCase",
+    "label",
+    "share",
+    "freq:fold",
+    "freq:call",
+    "freq:raise",
+    "of:fold",
+    "of:call",
+    "of:raise",
+    "ev",
+    "equity",
+    "oppFold"
+  ],
+  "rows": [
+    [
+      "flush_suit_ace",
+      "Ace of the flush suit",
+      0.061,
+      0,
+      0.71,
+      0.29,
+      0,
+      0.12,
+      0.2,
+      1.42,
+      0.44,
+      0.4
+    ],
+    [
+      "suited_board_suit",
+      "Suited in a suit with one board card",
+      0.15,
+      0.7,
+      0.27,
+      0.03,
+      0.31,
+      0.1,
+      0.05,
+      0.31,
+      0.33,
+      0.36
+    ]
+  ],
+  "matched": {
+    "share": 0.211,
+    "freq": {
+      "fold": 0.4977,
+      "call": 0.3972,
+      "raise": 0.1051
+    },
+    "of": {
+      "fold": 0.31,
+      "call": 0.22,
+      "raise": 0.25
+    },
+    "ev": 0.6309,
+    "equity": 0.3618,
+    "oppFold": 0.3716
+  },
+  "total": {
+    "share": 1,
+    "freq": {
+      "fold": 0.34,
+      "call": 0.57,
+      "raise": 0.09
+    },
+    "of": {
+      "fold": 1,
+      "call": 1,
+      "raise": 1
+    },
+    "ev": 2.05,
+    "equity": 0.47,
+    "oppFold": 0.37
+  },
+  "skipped": [
+    {
+      "solve": "5a1e0000-0000-4000-8000-0000000000fe",
+      "board": "Kh7h2s",
+      "reason": "missingPath"
+    }
+  ],
+  "failed": [
+    {
+      "solve": "5a1e0000-0000-4000-8000-0000000000ff",
+      "reason": "busy"
+    }
+  ],
+  "retry": [
+    "5a1e0000-0000-4000-8000-0000000000ff"
+  ],
+  "unusedWeights": [
+    "KdKc2h"
+  ],
+  "note": "A note in plain words."
+}

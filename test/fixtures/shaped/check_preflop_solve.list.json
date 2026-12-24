@@ -1,0 +1,106 @@
+{
+  "beta": {
+    "open": true,
+    "lastDay": "2027-01-04",
+    "rateAt": "https://pokercortex.com/beta/preflop-solver"
+  },
+  "allowance": {
+    "usedToday": 2,
+    "dailyLimit": 10,
+    "running": 1,
+    "maxRunning": 1
+  },
+  "limits": {
+    "stackBb": [
+      20,
+      200
+    ],
+    "anteMaxBb": 0.25,
+    "rakePctMax": 10,
+    "rakeCapMaxBb": 20,
+    "maxDecisionNodes": 40000,
+    "free": {
+      "seats": [
+        2,
+        6
+      ],
+      "sizesPerList": 3,
+      "openSizesBb": [
+        2,
+        5
+      ],
+      "raiseMults": [
+        2,
+        5
+      ],
+      "maxRaises": [
+        2,
+        5
+      ]
+    }
+  },
+  "startFrom": {
+    "columns": [
+      "simId",
+      "name",
+      "players",
+      "stackBb",
+      "anteBb",
+      "rakePct",
+      "rakeCapBb",
+      "rakePreflop3BetPots"
+    ],
+    "rows": [
+      [
+        "5a1e0000-0000-4000-8000-000000000001",
+        "HU NL25 100bb GGPoker",
+        2,
+        100,
+        0,
+        5,
+        2,
+        true
+      ]
+    ]
+  },
+  "solves": {
+    "columns": [
+      "solveId",
+      "name",
+      "state",
+      "simId",
+      "decisionNodes",
+      "createdAt",
+      "error"
+    ],
+    "rows": [
+      [
+        "5b0f0c1e-0000-0000-0000-00000000aa01",
+        "HU NL25 100bb GGPoker · 60 bb · rake 5% cap 2 · engine beta",
+        "solving",
+        null,
+        null,
+        "2026-12-22T09:30:00+00:00",
+        null
+      ],
+      [
+        "5b0f0c1e-0000-0000-0000-00000000aa02",
+        "Free 6-max · 100 bb · no rake · engine beta",
+        "ready",
+        "5b0f0c1e-0000-0000-0000-00000000aa02",
+        607,
+        "2026-12-22T09:10:00+00:00",
+        null
+      ],
+      [
+        "5b0f0c1e-0000-0000-0000-00000000aa03",
+        "Free 4-max · 40 bb · no rake · engine beta",
+        "failed",
+        null,
+        null,
+        "2026-12-22T08:50:00+00:00",
+        "The solve took longer than the beta allows."
+      ]
+    ]
+  }
+}

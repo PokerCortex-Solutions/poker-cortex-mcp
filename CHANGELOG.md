@@ -3,6 +3,41 @@
 All notable changes to `poker-cortex-mcp`. The server talks to the PokerCortex agent API; a version
 here does not change what the API offers, only what the server exposes and how it is installed.
 
+## 1.1.0 - 2026-12-24
+
+Studies over many flops in one call.
+
+- New `group_combos`: one node on up to 200 flops (named solves, or a formation), with the acting player's combos
+  summed into groups on the server. A question like "BB facing a 33% bet on 53 flops, no pair and no draw, split
+  by suit" used to be about 250,000 numbers through `read_across_solves`; it is now a table of a few rows.
+- Group by up to three features: `madeHand` and `draw` (the hand classes of the viewer's Hand Class panel),
+  `suitCase`, `backdoorFlush`, `backdoorStraight`, `overcards`, `kicker`, and of the flop `flopSuits`,
+  `flopPaired`, `flopHigh`, `flopBroadways`. `filter` keeps the values that count; `weights` gives a flop a weight
+  other than 1.
+- Per row: its share of the range, how often it takes each action (`freq:`), its part of everything that takes
+  the action (`of:`), and EV; `equity: true` adds equity. `matched` is all rows together, `total` the whole range.
+- `foldTo` adds the blocker number `oppFold`: how often the opponent folds to our bet or raise with the row's own
+  cards taken out of their range, beside the same number for the whole range.
+- Flops that are not in the numbers are listed with the reason (`skipped`, `failed`), never dropped silently. A
+  call that runs out of time answers `status: "partial"`; the same call again goes on where it stopped.
+- `solve_custom` takes `ipRaiseGeo` and `oopRaiseGeo`: the geometric raise on a flop or turn raise row, worked
+  out for each bet faced, beside the raise sizes or alone (`raiseSizes: []`). Such a solve runs on PokerCortex's
+  own solver only; when it cannot take one, the answer is a stop with reason `raiseGeoEngine` and nothing is
+  charged. A solve's config reads the two flags back.
+- `solve_custom` takes `reraiseSizes` and `oopReraiseSizes`: a player's sizes for a raise on a street that already
+  has one (the 3-bet and every raise after it). Omitted, the player re-raises from its raise sizes, as before.
+  Such a solve runs on PokerCortex's own solver only; when it cannot take one, the answer is a stop with reason
+  `reraiseEngine` and nothing is charged. A solve's config reads the two lists back.
+<!-- Built, switched off (ServerOptions.preflopBeta) until the preflop solver beta is released:
+- New for testers of the preflop solver beta: `solve_preflop` solves a preflop game on PokerCortex's own, new
+  engine, from a library sim's tree with your stack, ante or rake, or from a free configuration (seats, open
+  sizes, raise sizes, raise cap). Free of credits, with a daily allowance and one solve at a time. The result is
+  a sim only you can read, with `open_sim` and `read_preflop_nodes`. `check_preflop_solve` follows a solve, or
+  lists your allowance, the limits, the sims a solve may start from and your solves. An account outside the beta
+  is told so and nothing is started.
+-->
+- 25 tools, 22 with `CORTEX_READ_ONLY=1`. Needs a host that has the grouped read; an older host answers 404.
+
 ## 1.0.0 - 2026-12-10
 
 The release version for the seat presale and the opening. No change to the tools since 0.21.0: 24 tools, 21 with

@@ -1,0 +1,11 @@
+{
+  "solveId": "5b0f0c1e-0000-0000-0000-00000000aa02",
+  "name": "Free 6-max · 100 bb · no rake · engine beta",
+  "state": "ready",
+  "waitedSeconds": 31,
+  "simId": "5b0f0c1e-0000-0000-0000-00000000aa02",
+  "decisionNodes": 607,
+  "engine": "cortex-preflop/0.1.0",
+  "cite": "https://pokercortex.com/?s=5b0f0c1e-0000-0000-0000-00000000aa02",
+  "next": "Read it with open_sim / read_preflop_nodes (simId). It is a beta engine: say so, and ask the user to rate the sim on the site (/beta/preflop-solver)."
+}

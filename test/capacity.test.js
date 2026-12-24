@@ -100,6 +100,16 @@ test('the stop matrix: 402 credits and 429 inFlight / rateLimited stop and say w
   assert.equal(lockEngine.retry, 'whenChanged');
   assert.match(lockEngine.advice, /Nothing was started or charged\. No solver that checks node locks.*lock_and_solve on the result/);
 
+  const raiseGeo = stopFor(err(503, '{"reason":"raiseGeoEngine","detail":"No solver that takes Geo on a raise row is running right now."}', '15'));
+  assert.equal(raiseGeo.reason, 'raiseGeoEngine');
+  assert.equal(raiseGeo.retry, 'whenChanged');
+  assert.match(raiseGeo.advice, /Nothing was started or charged\. No solver that takes Geo on a raise row.*without ipRaiseGeo and oopRaiseGeo/);
+
+  const reraise = stopFor(err(503, '{"reason":"reraiseEngine","detail":"No solver that takes re-raise sizes of their own is running right now."}', '15'));
+  assert.equal(reraise.reason, 'reraiseEngine');
+  assert.equal(reraise.retry, 'whenChanged');
+  assert.match(reraise.advice, /Nothing was started or charged\. No solver that takes re-raise sizes.*without reraiseSizes and oopReraiseSizes/);
+
   const unavailable = stopFor(err(503, '{"reason":"unavailable"}', '60'));
   assert.equal(unavailable.reason, 'unavailable');
   assert.match(unavailable.advice, /60 s/);

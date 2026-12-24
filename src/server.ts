@@ -5,7 +5,9 @@
 // my_solves for every solve the user started, credit_history for what a billing period's credits went on and skills
 // for the study workflows the host publishes.
 // read_preflop_nodes, read_postflop_nodes and read_across_solves read many nodes in one call, in the shape the agent
-// asks for. Twenty-four tools (twenty-one with CORTEX_READ_ONLY=1); see README.md.
+// asks for. solve_preflop and check_preflop_solve are the preflop solver beta (testers only, free of credits):
+// they are built but switched off (ServerOptions.preflopBeta) until the beta's API side is released.
+// Twenty-five tools (twenty-two with CORTEX_READ_ONLY=1); see README.md.
 
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -20,10 +22,10 @@ import {
   type ApiPreflopNodes, type ApiRange, type ApiSim, type ApiSimDetail,
 } from './shaping.js';
 import {
-  arrivalUrl, lineFromNodes, locksUrl, nodesQueryBody, nodesQueryUrl, nodesUrl, postflopRangeUrl, reportEligibilityUrl, reportUrl,
-  shapeArrival, shapeLocks, shapeNodes, shapeNodesQuery, shapePostflopRange, shapeReport, shapeSolveContext,
+  arrivalUrl, GROUP_FEATURES, lineFromNodes, locksUrl, nodesGroupBody, nodesGroupUrl, nodesQueryBody, nodesQueryUrl, nodesUrl, postflopRangeUrl, reportEligibilityUrl, reportUrl,
+  shapeArrival, shapeLocks, shapeNodes, shapeNodesGroup, shapeNodesQuery, shapePostflopRange, shapeReport, shapeSolveContext,
   LocksNotSupportedError, type LockSupport, pollJob, quoteBoard, quoteCustom, quoteLocked, shapeQuote, shapeSolveHistory, shapeSolveOutcome, shapeSpot, shapeSpots, shapeSpotsAcross, simsUrl, spotsAcrossUrl, solveBoard, solveHistoryUrl, solveCustom, solveLocked, solveUrl, spotUrl, spotsUrl,
-  type ApiArrival, type ApiFlopReport, type ApiFlopReportEligibility, type ApiLocks, type ApiNodes, type ApiNodesQuery, 
+  type ApiArrival, type ApiFlopReport, type ApiFlopReportEligibility, type ApiLocks, type ApiNodes, type ApiNodesGroup, type ApiNodesQuery, 
   type ApiPostflopRange, type ApiPostflopSolve, type ApiPostflopSpot, type ApiPostflopSpotSummary, type ApiPostflopSpotsPage,
   type ApiSolveConfig, type ApiSolveHistory, type Line,
   MAX_WAIT_SECONDS,
@@ -34,6 +36,10 @@ import {
   type ApiSavedRange, type ApiSavedSolve, type ApiSizePreset,
 } from './saved.js';
 import { WelcomeCarrier, welcomeUrl, type ApiWelcome } from './welcome.js';
+import {
+  preflopSolvesUrl, preflopStopFor, shapePreflopSolve, shapePreflopSolves, startPreflopSolve, waitForPreflopSolve,
+  type ApiPreflopSolves,
+} from './preflop-solve.js';
 import { NO_SKILLS, shapeSkill, shapeSkills, skillUrl, skillsUrl, type ApiSkill, type ApiSkills } from './skills.js';
 
 const pathSchema = z.array(z.number().int().nonnegative()).default([])
@@ -45,7 +51,7 @@ const simSchema = z.string().describe('Sim id from list_sims');
  * parameters and the spending rules. A client that does not show it still has a one-line description per parameter.
  */
 export const INSTRUCTIONS = [
-  'Poker Cortex: GTO solver data. Preflop: list_sims (filter it), open_sim, read_preflop_nodes (name a node by `line`, in words). Postflop: list_postflop_spots (across sims when no simId), open_postflop_spot, then read_postflop_nodes (one solve) or read_across_solves (the same nodes on many boards, or on every flop of a formation).',
+  'Poker Cortex: GTO solver data. Preflop: list_sims (filter it), open_sim, read_preflop_nodes (name a node by `line`, in words). Postflop: list_postflop_spots (across sims when no simId), open_postflop_spot, then read_postflop_nodes (one solve) or read_across_solves (the same nodes on many boards, or on every flop of a formation). Over many flops, group_combos sends totals per hand group, not rows per hand.',
   'Units: frequencies, weights and equity are fractions of 1; EV is in big blinds (postflop: net of the action\'s wager). On a node, evBb and equity are the acting player\'s range averages.',
   'Paths: a preflop path is action indices from the root ([] = root). A postflop node is a nativePath ("r:0" = root); every action carries `child`, the nativePath it leads to, and `ends: true` when that is a leaf. An action\'s index is its position in `actions`.',
   'Shape of the node readers: view "summary" (default; actions, frequencies, node EV, no per-hand rows), "classes" (a row per hand class) or "combos" (a row per combo). fields picks the row numbers (default freq, bestEv): freq and ev are per action in `actions` order; bestEv is the best response (each combo\'s best action), not what is played: playedEv is the EV of the strategy played, far lower in a locked node; weight is the class\'s weight over ALL its combos, board-blocked ones too, and liveCombos how many the board leaves; reach how often the player holds the hand here. hands limits the rows. format "table" (default) sends rows as arrays under `columns`, per-action columns named like "freq:Check"; "json" sends objects.',
@@ -116,6 +122,9 @@ function failureWith(diagnose: () => Promise<DoctorReport>): ToolFailure {
 export interface ServerOptions {
   /** Leave out the three tools that can spend (solve_board, solve_custom, lock_and_solve). */
   readOnly?: boolean;
+  /** Register solve_preflop and check_preflop_solve. Off: the preflop solver beta's API is not released yet
+   *  (PREFLOPSOL-2). Nothing sets it outside the tests; switch the default on with the beta. */
+  preflopBeta?: boolean;
   /** The self-test behind check_setup. Absent = the one over this process's environment. */
   diagnose?: () => Promise<DoctorReport>;
   /** Set when the server started without a usable configuration: the instructions lead with it. */
@@ -375,6 +384,34 @@ export function buildServer(client: CortexClient, options: ServerOptions = {}): 
     } catch (e) { return failure(e); }
   });
 
+  server.registerTool('group_combos', {
+    title: 'Group combos across flops',
+    description: 'One node on many flops, grouped on the server: the acting player\'s combos summed by up to three features, so a study over 50 or 200 flops is a short table. Per row: share of the range, freq:<action>, of:<action> (the row\'s part of everything that takes the action), ev. `matched` is all rows together, `total` the whole range. Flops not in the numbers are in skipped / failed. status "partial": call again with the same arguments.',
+    inputSchema: {
+      solveIds: z.array(z.string()).max(200).optional().describe('Flop solve ids, up to 200'),
+      simId: z.string().optional().describe('With preflopNodeId: a formation, in place of solveIds'),
+      preflopNodeId: z.string().optional(),
+      boards: z.array(z.string()).optional().describe('Formation only: just these flops, e.g. ["AsQc3d"]'),
+      path: z.string().optional().describe('The nativePath read on every flop; default the root "r:0"'),
+      groupBy: z.array(z.enum(GROUP_FEATURES)).min(1).max(3).describe('1 to 3 features. madeHand, draw: the viewer\'s hand classes (top_pair, air, flush_draw, bdfd_one, no_draw ...). suitCase: flush_suit_two / _ace / _broadway / _low (cards of the suit 2+ flop cards share), suited_board_suit, suited_off_board, offsuit. backdoorFlush: two_cards, one_card, none. backdoorStraight: yes, no. overcards: 2, 1, 0. kicker: ace, broadway, low, none. Of the flop: flopSuits (rainbow, two_tone, monotone), flopPaired (unpaired, paired), flopHigh (ace_high, king_high, queen_high, low), flopBroadways (0 to 3). Shares are taken within the row\'s flop values.'),
+      filter: z.record(z.string(), z.array(z.string())).optional().describe('Feature -> the values that count, e.g. {"madeHand":["air","ace_high","king_high"],"draw":["no_draw","bdsd","bdfd_one","bdfd_two"]}. A flop feature keeps or drops whole flops. A wrong value is refused with the list of valid ones'),
+      weights: z.record(z.string(), z.number().positive()).optional().describe('Board or solve id -> weight; default 1 each'),
+      actions: z.enum(['type', 'size']).optional().describe('type (default): all raise sizes are one column; size: one column per size'),
+      equity: z.boolean().optional().describe('Add the equity column (slower: about 0.1 s per flop)'),
+      foldTo: z.string().optional().describe('bet, raise or allin: adds oppFold, how often the opponent folds to that action with the row\'s own cards removed from their range; total.oppFold is the whole range\'s number'),
+    },
+    annotations: { readOnlyHint: true },
+  }, async ({ solveIds, simId, preflopNodeId, boards, path, groupBy, filter, weights, actions, equity, foldTo }) => {
+    try {
+      const named = solveIds !== undefined && solveIds.length > 0;
+      if (named === (simId !== undefined || preflopNodeId !== undefined) || (!named && (!simId || !preflopNodeId)))
+        return bad('give solveIds, or a formation as simId and preflopNodeId');
+      const target = named ? solveIds! : { simId: simId!, preflopNodeId: preflopNodeId!, boards };
+      const res = await client.post<ApiNodesGroup>(nodesGroupUrl, nodesGroupBody(target, { path, groupBy, filter, weights, actions, equity, foldTo }));
+      return text(shapeNodesGroup(res.data));
+    } catch (e) { return failure(e); }
+  });
+
   server.registerTool('check_solve', {
     title: 'Check solve',
     description: 'The state of a scheduled solve by its configHash: pending or running (with the queue position), done (with the solveId and viewer link) or failed (with the error; the credit was given back). Waits up to waitSeconds. Never schedules or spends.',
@@ -396,6 +433,56 @@ export function buildServer(client: CortexClient, options: ServerOptions = {}): 
   });
 
   if (!options.readOnly) registerSolveTools(server, client, lineOf, failure);
+
+  // ---- the preflop solver beta (PREFLOPSOL-2): a closed beta, free of credits ----
+  const preflopWait = { sleep: (ms: number) => new Promise<void>((r) => setTimeout(r, ms)), now: Date.now };
+  const preflopFailure = (e: unknown) => {
+    const stop = preflopStopFor(e);
+    return stop ? { isError: true, content: [{ type: 'text' as const, text: JSON.stringify(stop) }] } : failure(e);
+  };
+
+  if (options.preflopBeta) server.registerTool('check_preflop_solve', {
+    title: 'Check preflop solve',
+    description: 'Preflop solver beta (testers only). With solveId: a preflop solve\'s state (queued, solving, ready with simId and link, failed); waits up to waitSeconds. Without: your allowance, the limits, the sims a solve may start from (startFrom) and your solves.',
+    inputSchema: {
+      solveId: z.string().optional().describe('From solve_preflop'),
+      waitSeconds: z.number().int().nonnegative().max(MAX_WAIT_SECONDS).default(90),
+    },
+    annotations: { readOnlyHint: true },
+  }, async ({ solveId, waitSeconds }) => {
+    try {
+      if (!solveId) return text(shapePreflopSolves(await client.get<ApiPreflopSolves>(preflopSolvesUrl)));
+      return text(shapePreflopSolve(await waitForPreflopSolve(client, solveId, waitSeconds, preflopWait)));
+    } catch (e) { return preflopFailure(e); }
+  });
+
+  if (options.preflopBeta && !options.readOnly) {
+    server.registerTool('solve_preflop', {
+      title: 'Solve preflop',
+      description: 'Preflop solver beta (testers only): solve a preflop game on our own new engine. Free of credits; daily allowance, one at a time. Either simId (from check_preflop_solve: that sim\'s tree with your stack, ante or rake; left out = the sim\'s own) or a free configuration (seats, stackBb, openSizesBb, raiseMults, maxRaises). Ready: a sim of the user, read by simId.',
+      inputSchema: {
+        simId: z.string().optional(),
+        stackBb: z.number().positive().optional().describe('Per seat, ante included'),
+        anteBb: z.number().nonnegative().optional(),
+        rakePct: z.number().nonnegative().optional().describe('Percent of the pot'),
+        rakeCapBb: z.number().nonnegative().optional(),
+        noFlopNoDrop: z.boolean().optional().describe('Default true'),
+        rakePreflop3BetPots: z.boolean().optional().describe('3-bet pots pay rake before the flop'),
+        seats: z.number().int().optional(),
+        openSizesBb: z.array(z.number().positive()).optional(),
+        raiseMults: z.array(z.number().positive()).optional().describe('3-bet and later, as multiples of the raise before'),
+        maxRaises: z.number().int().optional().describe('Raise cap, the open counted'),
+        waitSeconds: z.number().int().nonnegative().max(MAX_WAIT_SECONDS).default(90),
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    }, async ({ waitSeconds, ...args }) => {
+      try {
+        if (!args.simId && args.seats === undefined)
+          return bad('Name a simId (check_preflop_solve without a solveId lists them under startFrom) or describe a free configuration with seats, stackBb, openSizesBb, raiseMults and maxRaises.');
+        return text(shapePreflopSolve(await startPreflopSolve(client, args, waitSeconds, preflopWait)));
+      } catch (e) { return preflopFailure(e); }
+    });
+  }
 
   server.registerTool('read_locks', {
     title: 'Read locks',
@@ -589,6 +676,10 @@ function registerSolveTools(server: McpServer, client: CortexClient, lineOf: (so
     oopRaiseSizes: sizes(),
     ipAddAllIn: z.boolean().optional(), oopAddAllIn: z.boolean().optional(),
     ipGeo: z.boolean().optional().describe('Add geometric sizing to the bet row'), oopGeo: z.boolean().optional(),
+    ipRaiseGeo: z.boolean().optional().describe('Geometric raise, flop/turn'),
+    oopRaiseGeo: z.boolean().optional(),
+    reraiseSizes: sizes().describe('IP sizes for a 3-bet and later raises; omit to use raiseSizes'),
+    oopReraiseSizes: sizes(),
     iters: z.number().int().min(100).max(3000).optional(),
     allInThreshold: z.number().optional(), addAllInIfStackLtPotTimes: z.number().int().optional(), maxAllInDepth: z.number().int().optional(),
     mergeThresholdPct: z.number().int().min(0).max(100).optional().describe('Merge bet sizes closer than this percent'),

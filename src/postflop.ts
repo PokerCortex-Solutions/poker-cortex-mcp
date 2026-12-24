@@ -42,6 +42,8 @@ export interface ApiPostflopNode {
 export interface ApiSolveConfig {
   betSizes?: number[] | null; raiseSizes?: number[] | null; oopBetSizes?: number[] | null; oopRaiseSizes?: number[] | null;
   ipAddAllIn?: boolean | null; oopAddAllIn?: boolean | null; ipGeo?: boolean | null; oopGeo?: boolean | null;
+  ipRaiseGeo?: boolean | null; oopRaiseGeo?: boolean | null;
+  reraiseSizes?: number[] | null; oopReraiseSizes?: number[] | null;
   iters?: number | null; allInThreshold?: number | null; addAllInIfStackLtPotTimes?: number | null; maxAllInDepth?: number | null;
   mergeThresholdPct?: number | null; ipSizingMode?: string | null; oopSizingMode?: string | null;
   oopRange?: string | null; ipRange?: string | null; potChips?: number | null; effectiveStackChips?: number | null;
@@ -458,6 +460,97 @@ export function shapeNodes(page: ApiNodes): object {
     matched: page.matched,
     nodes: page.nodes.map((n) => shapeNodeItem(n)),
     next: page.next,
+  });
+}
+
+// ---- the grouped read (POST nodes/group) ----
+
+export const nodesGroupUrl = '/api/agent/v1/postflop/nodes/group';
+
+/** The features a combo can be grouped by; the server's `PostflopComboFeatures`, in its order. */
+export const GROUP_FEATURES = [
+  'madeHand', 'draw', 'suitCase', 'backdoorFlush', 'backdoorStraight', 'overcards', 'kicker',
+  'flopSuits', 'flopPaired', 'flopHigh', 'flopBroadways',
+] as const;
+
+/** What `group_combos` asks beside the flops: the node, the features, the filter and the optional columns. */
+export interface GroupQuery {
+  path?: string;
+  groupBy: string[];
+  filter?: Record<string, string[]>;
+  weights?: Record<string, number>;
+  actions?: string;
+  equity?: boolean;
+  foldTo?: string;
+}
+
+/** The body of `POST postflop/nodes/group`; an omitted field is the server's default. */
+export function nodesGroupBody(target: string[] | Formation, query: GroupQuery): object {
+  return {
+    ...(Array.isArray(target)
+      ? { solveIds: target }
+      : { simId: target.simId, preflopNodeId: target.preflopNodeId, ...(target.boards && target.boards.length > 0 ? { boards: target.boards } : {}) }),
+    ...(query.path ? { path: query.path } : {}),
+    groupBy: query.groupBy,
+    ...(query.filter && Object.keys(query.filter).length > 0 ? { filter: query.filter } : {}),
+    ...(query.weights && Object.keys(query.weights).length > 0 ? { weights: query.weights } : {}),
+    ...(query.actions ? { actions: query.actions } : {}),
+    ...(query.equity ? { equity: true } : {}),
+    ...(query.foldTo ? { foldTo: query.foldTo } : {}),
+  };
+}
+
+export interface ApiGroupFlop { solveId: string; reason: string; board?: string }
+export interface ApiGroupTotals { share: number; freq: number[]; ofAction: (number | null)[]; ev?: number; equity?: number; oppFold?: number }
+export interface ApiNodesGroup {
+  status: string; asked: number; done: number; path: string; player?: string; playerLabel?: string;
+  groupBy: string[]; actions: string[]; columns: string[]; rows: unknown[][];
+  matched?: ApiGroupTotals; total?: ApiGroupTotals; flops: number; filteredOut: number;
+  skipped: ApiGroupFlop[]; failed: ApiGroupFlop[]; equitySource?: string; unusedWeights?: string[]; note?: string;
+}
+
+/**
+ * `group_combos`: the server's table as it is, the totals as named numbers, and the flops that are not in the numbers.
+ * A partial answer has no rows: it says how far the server got and that the same call goes on. `retry` names the
+ * solves that were busy, which the same call asks again.
+ */
+export function shapeNodesGroup(answer: ApiNodesGroup): object {
+  const flop = (f: ApiGroupFlop) => lean({ solve: f.solveId, board: f.board, reason: f.reason });
+  const totals = (t: ApiGroupTotals | undefined) => (t === undefined ? undefined : lean({
+    share: t.share,
+    freq: Object.fromEntries(answer.actions.map((a, i) => [a, t.freq[i]])),
+    of: Object.fromEntries(answer.actions.map((a, i) => [a, t.ofAction[i]])),
+    ev: t.ev,
+    equity: t.equity,
+    oppFold: t.oppFold,
+  }));
+  const retry = answer.failed.filter((f) => f.reason === 'busy' || f.reason === 'unavailable').map((f) => f.solveId);
+  if (answer.status !== 'complete')
+    return lean({
+      status: answer.status,
+      done: answer.done,
+      asked: answer.asked,
+      again: 'Call again with the same arguments: the finished flops are kept for ten minutes, so the next call goes on from here.',
+      skipped: answer.skipped.map(flop),
+      failed: answer.failed.map(flop),
+    });
+  return lean({
+    status: answer.status,
+    path: answer.path,
+    player: answer.playerLabel ?? answer.player,
+    flops: answer.flops,
+    asked: answer.asked,
+    filteredOut: answer.filteredOut,
+    equitySource: answer.equitySource,
+    columns: answer.columns,
+    rows: answer.rows,
+    matched: totals(answer.matched),
+    total: totals(answer.total),
+    skipped: answer.skipped.map(flop),
+    failed: answer.failed.map(flop),
+    retry,
+    unusedWeights: answer.unusedWeights,
+    note: answer.note,
   });
 }
 

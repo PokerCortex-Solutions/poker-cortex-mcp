@@ -47,13 +47,16 @@ test('the changelog starts with the package version', () => {
 
 test('every registered tool is in the README table and the count is what the texts say', () => {
   const server = read('src/server.ts');
-  const tools = [...server.matchAll(/registerTool\('([a-z_]+)'/g)].map((m) => m[1]);
-  assert.equal(tools.length, 24, 'the public texts say twenty-four');
+  // The two preflop solver beta tools are in the source but switched off (ServerOptions.preflopBeta): no README row yet.
+  const tools = [...server.matchAll(/registerTool\('([a-z_]+)'/g)].map((m) => m[1])
+    .filter((n) => n !== 'solve_preflop' && n !== 'check_preflop_solve');
+  assert.equal(tools.length, 25, 'the public texts say twenty-five');
   assert.equal(new Set(tools).size, tools.length);
   const readme = read('README.md');
   for (const t of tools) assert.match(readme, new RegExp('\\| `' + t + '` \\|'), `${t} has a README row`);
-  assert.match(readme, /Twenty-one of the twenty-four tools/);
-  assert.match(server, /Twenty-four tools/);
+  assert.doesNotMatch(readme, /solve_preflop|check_preflop_solve/, 'the beta tools are not announced yet');
+  assert.match(readme, /Twenty-two of the twenty-five tools/);
+  assert.match(server, /Twenty-five tools/);
 });
 
 // What every session pays before its first call: the tool list and the instructions. 0.8.0 sent 35 KB of tools;
@@ -65,6 +68,9 @@ test('every registered tool is in the README table and the count is what the tex
 // 0.17.0 added the first-contact line: the instructions from 2,800 to 3,100.
 // 0.18.0 added welcome (24 tools): the tool list from 26,700 to 27,200.
 // 0.21.0 added locks, scope and lockFrom to solve_custom and lockFrom to lock_and_solve: the tool list from 27,200 to 28,800.
+// 1.1.0 added group_combos (25 tools), whose groupBy lists every feature with its values: the tool list from 28,800 to 31,800.
+// The preflop solver beta added solve_preflop (eleven game parameters) and check_preflop_solve (27 tools): from 31,800 to 34,100.
+// The re-raise lists of solve_custom (USERFEATRE-21, two size arrays): from 34,100 to 34,400.
 async function listed(options) {
   const { buildServer } = await import('../dist/server.js');
   const { Client } = await import('@modelcontextprotocol/sdk/client/index.js');
@@ -81,9 +87,9 @@ async function listed(options) {
 
 test('the tool list and the instructions stay inside their size budget', async () => {
   const { tools, instructions } = await listed();
-  assert.equal(tools.length, 24);
+  assert.equal(tools.length, 25);
   const size = JSON.stringify(tools).length;
-  assert.ok(size <= 28_800, `the tool list is ${size} characters; the budget is 28,800`);
+  assert.ok(size <= 34_400, `the tool list is ${size} characters; the budget is 34,400`);
   assert.ok(instructions.length > 0 && instructions.length <= 3_100, `the instructions are ${instructions.length} characters; the budget is 3,100`);
   for (const t of tools) {
     assert.ok(t.description.length <= 450, `${t.name}: the description is ${t.description.length} characters; keep it under 450`);
@@ -95,9 +101,21 @@ test('the tool list and the instructions stay inside their size budget', async (
 test('a read-only server leaves out the three tools that can spend', async () => {
   const { tools } = await listed({ readOnly: true });
   const names = tools.map((t) => t.name);
-  assert.equal(names.length, 21);
+  assert.equal(names.length, 22);
   for (const spending of ['solve_board', 'solve_custom', 'lock_and_solve']) assert.ok(!names.includes(spending), `${spending} is hidden`);
   assert.ok(names.includes('check_solve') && names.includes('read_postflop_nodes'));
+});
+
+test('the preflop solver beta tools are off until the beta is released, and still fit the budget when on', async () => {
+  const off = (await listed()).tools.map((t) => t.name);
+  assert.ok(!off.includes('solve_preflop') && !off.includes('check_preflop_solve'));
+
+  const on = (await listed({ preflopBeta: true })).tools;
+  assert.equal(on.length, 27);
+  assert.ok(JSON.stringify(on).length <= 34_400);
+  const readOnly = (await listed({ preflopBeta: true, readOnly: true })).tools.map((t) => t.name);
+  assert.equal(readOnly.length, 23);
+  assert.ok(readOnly.includes('check_preflop_solve') && !readOnly.includes('solve_preflop'));
 });
 
 // ---- the session start (0.17.0 instructions and prompt, 0.18.0 welcome)

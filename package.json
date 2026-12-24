@@ -1,6 +1,6 @@
 {
   "name": "poker-cortex-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MCP server for PokerCortex: let Claude Code, Codex, Claude Desktop or Cursor read the presolved poker solver library, walk preflop and postflop trees, deal and solve boards with custom sizing and ranges, lock nodes and re-solve, read flop reports, keep saved ranges, presets and solves, copy ranges, follow your solves and check your solve credits and what they went on - every answer citing a node you can open.",
   "license": "MIT",
   "author": "PokerCortex (https://poker-cortex.com)",

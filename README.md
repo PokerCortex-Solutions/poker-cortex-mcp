@@ -111,6 +111,7 @@ pick `get_started` in an AI tool that lists a server's prompts. None of this spe
 | `solve_custom` | the viewer's config panel as a solve: sizes per player, add all-in, geometric sizing, iterations, merging, solver-picked sizing modes, custom ranges, pot and stack on a flop, range edits on a later street, saved ranges and presets by name. Omitted fields are the bundle's. **1 credit** when customized, **2** with a best-size mode (two solver passes); `quote: true` prices it first. `locks` (with `scope`) locks nodes of the new tree in the same run: each lock copies a node of a solve you have (`lockFrom: { solveId, path? }`) or carries a `*` row with one frequency per action; class and combo rows go on top. A lock that does not fit the tree fails the solve, the error names the node's actions, and the credit comes back |
 | `lock_and_solve` | node locking: freeze a player's strategy at one or more nodes (per class, combo or `*`) and re-solve the street; `scope` `none` (default), `player-prior` or `all-prior`. Hands you do not name keep the base's strategy, so the whole node is locked. `lockFrom` starts a node from another solve's node instead. **1 credit**; `quote: true` prices it first |
 | `read_locks` | the locks a solve carries, per node and per class (`combos: true` adds the raw matrix) |
+| `group_combos` | one node on many flops (up to 200 solves, or a formation), grouped on the server: the acting player's combos summed by up to three features (made hand, draw, suit case, backdoor draws, overcards, kicker, flop type), with a filter and flop weights; per row its share of the range, how often it takes each action, its part of each action, EV, and on request equity and how often the opponent folds with the row's cards removed (`foldTo`); flops that are not in the numbers are listed |
 | `arrival_ranges` | what a turn or river dealt off a leaf would start from: both ranges as class weights, pot and stack; `text: true` adds the Copy Range strings. Free, before spending on the next street |
 | `read_flop_report` | the flop report of a solve's formation at a node, when an admin generated one (Core and Pro) |
 | `saved_ranges` | your saved ranges (list, save, delete), the viewer's Save / Load library; usable in `solve_custom` by name |
@@ -153,15 +154,15 @@ asked (`ranges: true`, `text: true`).
 The units, the shape parameters and the spending rules are sent once per session as the server's
 instructions, not in every tool description: the tool list is about 25 KB where 0.8.0 sent 35 KB.
 
-Set `CORTEX_READ_ONLY=1` in the server's `env` to leave out the three solve tools: a session that only
-reads then loads twenty-one tools (about 20 KB) and cannot spend whatever the token allows.
+Set `CORTEX_READ_ONLY=1` in the server's `env` to leave out the three solve tools: a
+session that only reads then loads twenty-two tools (about 21 KB) and cannot spend whatever the token allows.
 
 ## What it costs
 
 When a solve leaves you with fewer credits than your plan's mark, the agent tells you once per session how many
 are left, when they reset and where you can top up if you want to. Nothing is ever bought for you.
 
-Twenty-one of the twenty-four tools only read or keep your libraries and never cost a credit. Three can
+Twenty-two of the twenty-five tools never cost a credit: they read or keep your libraries. Three can
 spend, one credit per solver run: `solve_board` (one credit for a board the library does not hold),
 `solve_custom` (one when the spot is customized, two with a best-size sizing mode — two solver passes —,
 nothing when it equals a solve that exists) and `lock_and_solve` (one). Each of the three takes `quote: true`: the same arguments, nothing runs,
